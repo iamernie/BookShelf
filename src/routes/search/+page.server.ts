@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { advancedSearch, getSearchOptions, type AdvancedSearchFilters } from '$lib/server/services/searchService';
+import { advancedSearch, getSearchOptions, type AdvancedSearchFilters } from '#lib/server/services/searchService.ts';
 
 export const load: PageServerLoad = async ({ url, locals }) => {
 	// Parse search filters from URL

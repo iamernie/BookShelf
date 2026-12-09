@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getAvailableSources } from '$lib/server/services/wikipediaService';
+import { getAvailableSources } from '#lib/server/services/wikipediaService.ts';
 
 /**
  * GET /api/authors/wikipedia/sources

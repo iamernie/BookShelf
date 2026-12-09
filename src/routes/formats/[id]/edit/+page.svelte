@@ -12,10 +12,10 @@
 		AlertCircle,
 		ArrowRight
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import IconPicker from '$lib/components/ui/IconPicker.svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import IconPicker from '#lib/components/ui/IconPicker.svelte';
+	import Modal from '#lib/components/ui/Modal.svelte';
 
 	let { data } = $props();
 	const format = data.format;

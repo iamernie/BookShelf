@@ -3,11 +3,11 @@
  * CRUD operations for user management (admin functions)
  */
 
-import { db, users, userPreferences, sessions, widgetInstances } from '$lib/server/db';
+import { db, users, userPreferences, sessions, widgetInstances } from '#lib/server/db/index.ts';
 import { eq, desc, asc, like, or, sql, count } from 'drizzle-orm';
 import { hashPassword } from './authService';
 import { getSetting, setSetting } from './settingsService';
-import type { UserRole } from '$lib/server/db/schema';
+import type { UserRole } from '#lib/server/db/schema.ts';
 
 export interface UserListItem {
 	id: number;

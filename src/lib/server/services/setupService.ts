@@ -3,8 +3,8 @@
  * Handles first-run setup wizard logic
  */
 
-import { db } from '$lib/server/db';
-import { users, settings, genres, statuses, formats } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { users, settings, genres, statuses, formats } from '#lib/server/db/schema.ts';
 import { count, eq } from 'drizzle-orm';
 import { hashPassword } from './authService';
 

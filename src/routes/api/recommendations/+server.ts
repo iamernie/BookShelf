@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getRuleBasedRecommendations } from '$lib/server/services/recommendationService';
+import { getRuleBasedRecommendations } from '#lib/server/services/recommendationService.ts';
 
 // GET - Get rule-based recommendations
 export const GET: RequestHandler = async ({ locals }) => {

@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { getRuleBasedRecommendations, getAISettings } from '$lib/server/services/recommendationService';
+import { getRuleBasedRecommendations, getAISettings } from '#lib/server/services/recommendationService.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) {

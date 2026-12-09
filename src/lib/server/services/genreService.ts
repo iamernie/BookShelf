@@ -1,8 +1,8 @@
-import { db, genres, books } from '$lib/server/db';
+import { db, genres, books } from '#lib/server/db/index.ts';
 import { eq, like, asc, desc, sql, and } from 'drizzle-orm';
 import { viewerBooks as vub } from './personalState';
 import { reachableBookCond, type Viewer } from './libraryShareService';
-import type { Genre } from '$lib/server/db/schema';
+import type { Genre } from '#lib/server/db/schema.ts';
 
 export interface GenreWithStats extends Genre {
 	bookCount: number;

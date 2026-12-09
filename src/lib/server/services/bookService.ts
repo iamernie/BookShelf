@@ -1,6 +1,6 @@
-import { db, books, bookAuthors, bookSeries, bookTags, authors, series, statuses, genres, formats, narrators, tags, userBooks, userBookTags, metadataSuggestions, readingSessions, bookdropQueue, absSyncAttention } from '$lib/server/db';
+import { db, books, bookAuthors, bookSeries, bookTags, authors, series, statuses, genres, formats, narrators, tags, userBooks, userBookTags, metadataSuggestions, readingSessions, bookdropQueue, absSyncAttention } from '#lib/server/db/index.ts';
 import { eq, like, sql, desc, asc, and, or, inArray, isNull, ne, type SQL } from 'drizzle-orm';
-import type { Book, NewBook } from '$lib/server/db/schema';
+import type { Book, NewBook } from '#lib/server/db/schema.ts';
 import { applyAbsTagParity } from './absService';
 import { carryEbookHashes } from './ebookHashService';
 import { applyStatusChange, recomputeSeriesStatuses, recomputeSeriesStatusesForBooks } from './statusService';

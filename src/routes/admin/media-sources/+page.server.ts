@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { getAllMediaSources } from '$lib/server/services/mediaSourceService';
+import { getAllMediaSources } from '#lib/server/services/mediaSourceService.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user || locals.user.role !== 'admin') {

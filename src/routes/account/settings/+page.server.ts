@@ -1,12 +1,12 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getUserPreferences } from '$lib/server/services/userPreferencesService';
-import { getUserOidcLinks, getEnabledProviders, getProviderBySlug } from '$lib/server/services/oidcService';
-import { getLibraryShares, getSharedLibraries, getShareableUsers } from '$lib/server/services/libraryShareService';
-import { isNtfyEnabled } from '$lib/server/services/notificationService';
-import { getAbsLinkBaseUrl } from '$lib/server/services/absService';
-import { getConnection, getSyncCadence, getUnplacedCount, toConnectionView } from '$lib/server/services/absConnectionService';
-import { secretBoxRefusal } from '$lib/server/services/secretBox';
+import { getUserPreferences } from '#lib/server/services/userPreferencesService.ts';
+import { getUserOidcLinks, getEnabledProviders, getProviderBySlug } from '#lib/server/services/oidcService.ts';
+import { getLibraryShares, getSharedLibraries, getShareableUsers } from '#lib/server/services/libraryShareService.ts';
+import { isNtfyEnabled } from '#lib/server/services/notificationService.ts';
+import { getAbsLinkBaseUrl } from '#lib/server/services/absService.ts';
+import { getConnection, getSyncCadence, getUnplacedCount, toConnectionView } from '#lib/server/services/absConnectionService.ts';
+import { secretBoxRefusal } from '#lib/server/services/secretBox.ts';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	if (!locals.user) {

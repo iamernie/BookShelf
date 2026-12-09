@@ -2,9 +2,9 @@ import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { existsSync, readFileSync, statSync } from 'fs';
 import { join, extname, resolve, normalize, relative } from 'path';
-import { db, books } from '$lib/server/db';
+import { db, books } from '#lib/server/db/index.ts';
 import { inArray } from 'drizzle-orm';
-import { canReadEbook } from '$lib/server/services/libraryShareService';
+import { canReadEbook } from '#lib/server/services/libraryShareService.ts';
 
 // MIME types for ebook files
 const MIME_TYPES: Record<string, string> = {

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { Mail, Lock, User, AlertCircle, Loader2, Link, UserPlus, ArrowLeft } from 'lucide-svelte';
-	import { APP_CONFIG } from '$lib/config/app';
+	import { APP_CONFIG } from '#lib/config/app.ts';
 
 	let { data, form } = $props();
 

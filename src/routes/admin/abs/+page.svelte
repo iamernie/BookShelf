@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { RefreshCw, Loader2, AlertTriangle, ChevronDown, ChevronRight, Headphones } from 'lucide-svelte';
-	import AbsRunSummary from '$lib/components/audiobook/AbsRunSummary.svelte';
-	import AbsAttentionRow from '$lib/components/audiobook/AbsAttentionRow.svelte';
-	import AbsMembersPanel from '$lib/components/audiobook/AbsMembersPanel.svelte';
-	import { toasts } from '$lib/stores/toast';
+	import AbsRunSummary from '#lib/components/audiobook/AbsRunSummary.svelte';
+	import AbsAttentionRow from '#lib/components/audiobook/AbsAttentionRow.svelte';
+	import AbsMembersPanel from '#lib/components/audiobook/AbsMembersPanel.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	let { data } = $props();
 

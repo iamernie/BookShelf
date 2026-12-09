@@ -5,12 +5,12 @@
  */
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { parseAudibleHtml, calculateStartDate, isDateInPast, type AudibleBook } from '$lib/server/services/audibleImportService';
-import { db } from '$lib/server/db';
-import { books, authors, series, narrators, formats, statuses, genres, bookAuthors, bookSeries, userBooks } from '$lib/server/db/schema';
+import { parseAudibleHtml, calculateStartDate, isDateInPast, type AudibleBook } from '#lib/server/services/audibleImportService.ts';
+import { db } from '#lib/server/db/index.ts';
+import { books, authors, series, narrators, formats, statuses, genres, bookAuthors, bookSeries, userBooks } from '#lib/server/db/schema.ts';
 import { eq, and, or, like, sql } from 'drizzle-orm';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { fuzzyMatch } from '$lib/server/services/importService';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { fuzzyMatch } from '#lib/server/services/importService.ts';
 
 // In-memory session storage for parsed data
 const audibleSessions = new Map<string, { books: AudibleBook[]; timestamp: number }>();

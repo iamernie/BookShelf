@@ -3,16 +3,16 @@
  * Aggregates data for the enhanced dashboard with customizable widgets
  */
 
-import { db, books, authors, series, statuses, bookAuthors, bookSeries, genres, formats, tags, bookTags, settings, userBooks, magicShelves } from '$lib/server/db';
+import { db, books, authors, series, statuses, bookAuthors, bookSeries, genres, formats, tags, bookTags, settings, userBooks, magicShelves } from '#lib/server/db/index.ts';
 import { eq, sql, desc, asc, and, isNotNull, isNull, ne, or, count, inArray, notInArray } from 'drizzle-orm';
-import { currentYearInAppTz } from '$lib/server/utils/appTime';
+import { currentYearInAppTz } from '#lib/server/utils/appTime.ts';
 import { getBooksCardData } from './bookService';
 import { viewerBooks as vub } from './personalState';
 import { getGoalForDashboard } from './goalsService';
 import { getDashboardConfig, getEnabledSections, type DashboardConfig, type DashboardSection, type FilterConfig } from './userPreferencesService';
 import { getShelfBooks } from './magicShelfService';
 import { getExcludedSeriesStatusIds } from './seriesService';
-import type { BookCardData } from '$lib/types';
+import type { BookCardData } from '#lib/types/index.ts';
 import { reachableEntityCond, type Viewer } from './libraryShareService';
 
 // Status keys
@@ -117,7 +117,7 @@ export async function getStatsOverview(viewer: Viewer): Promise<StatsOverview> {
 	]);
 
 	// Import narrators table
-	const { narrators } = await import('$lib/server/db');
+	const { narrators } = await import('#lib/server/db/index.ts');
 
 	const [
 		totalBooksRes,
@@ -388,7 +388,7 @@ export interface TopNarrator {
 }
 
 export async function getTopNarrators(userId?: number, limit = 5): Promise<TopNarrator[]> {
-	const { narrators } = await import('$lib/server/db');
+	const { narrators } = await import('#lib/server/db/index.ts');
 	const libCond = getUserLibraryCondition(userId);
 	const readStatusId = await getStatusId(STATUS_KEYS.READ);
 

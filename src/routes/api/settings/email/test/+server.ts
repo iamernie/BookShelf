@@ -7,7 +7,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { sendTestEmail, clearEmailCache } from '$lib/server/services/emailService';
+import { sendTestEmail, clearEmailCache } from '#lib/server/services/emailService.ts';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) {

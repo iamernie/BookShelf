@@ -8,7 +8,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateToken, removeKoboTagFromBook } from '$lib/server/services/koboService';
+import { validateToken, removeKoboTagFromBook } from '#lib/server/services/koboService.ts';
 
 export const DELETE: RequestHandler = async ({ params }) => {
 	const { token, bookId } = params;

@@ -7,7 +7,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getUserPreferences, updateUserPreferences, resetPreferences } from '$lib/server/services/userPreferencesService';
+import { getUserPreferences, updateUserPreferences, resetPreferences } from '#lib/server/services/userPreferencesService.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	if (!locals.user) {

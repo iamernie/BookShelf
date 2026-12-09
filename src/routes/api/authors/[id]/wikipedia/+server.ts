@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { canManageEntities } from '$lib/server/services/permissionService';
-import { getAuthorById, updateAuthor } from '$lib/server/services/authorService';
+import { canManageEntities } from '#lib/server/services/permissionService.ts';
+import { getAuthorById, updateAuthor } from '#lib/server/services/authorService.ts';
 
 /**
  * POST /api/authors/:id/wikipedia

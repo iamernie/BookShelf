@@ -5,8 +5,8 @@ import {
 	resolveWidget,
 	touchLastFetched,
 	getWidgetData
-} from '$lib/server/services/widgetService';
-import { createLogger } from '$lib/server/services/loggerService';
+} from '#lib/server/services/widgetService.ts';
+import { createLogger } from '#lib/server/services/loggerService.ts';
 
 const log = createLogger('widgets');
 

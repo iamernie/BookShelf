@@ -17,8 +17,8 @@
 		Star,
 		ChevronRight
 	} from 'lucide-svelte';
-	import type { ChangelogVersion } from '$lib/server/services/changelogService';
-	import { formatDate } from '$lib/utils/date';
+	import type { ChangelogVersion } from '#lib/server/services/changelogService.ts';
+	import { formatDate } from '#lib/utils/date.ts';
 
 	interface Props {
 		version: string;

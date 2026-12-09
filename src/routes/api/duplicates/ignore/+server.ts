@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { ignorePair, unignorePair, type EntityType } from '$lib/server/services/ignoredDuplicatesService';
+import { ignorePair, unignorePair, type EntityType } from '#lib/server/services/ignoredDuplicatesService.ts';
 
 /**
  * POST /api/duplicates/ignore

@@ -9,7 +9,7 @@ import {
 	removeOrphanedSeries,
 	removeOrphanedTags,
 	removeUnusedMediaSources
-} from '$lib/server/services/diagnosticService';
+} from '#lib/server/services/diagnosticService.ts';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
 	// Admin-only access

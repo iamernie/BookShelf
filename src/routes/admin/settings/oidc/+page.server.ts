@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getProviders, PROVIDER_PRESETS } from '$lib/server/services/oidcService';
-import { getLocalLoginAdminState } from '$lib/server/services/localLoginService';
-import { env } from '$env/dynamic/private';
+import { getProviders, PROVIDER_PRESETS } from '#lib/server/services/oidcService.ts';
+import { getLocalLoginAdminState } from '#lib/server/services/localLoginService.ts';
+const env = process.env as Record<string, string | undefined>;
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	if (!locals.user) {

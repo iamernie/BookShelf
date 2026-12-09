@@ -8,11 +8,11 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateToken } from '$lib/server/services/koboService';
-import { generateBookMetadata } from '$lib/server/services/koboEntitlementService';
-import { holdsBook } from '$lib/server/services/libraryShareService';
-import { db } from '$lib/server/db';
-import { books } from '$lib/server/db/schema';
+import { validateToken } from '#lib/server/services/koboService.ts';
+import { generateBookMetadata } from '#lib/server/services/koboEntitlementService.ts';
+import { holdsBook } from '#lib/server/services/libraryShareService.ts';
+import { db } from '#lib/server/db/index.ts';
+import { books } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 
 export const GET: RequestHandler = async ({ params, url }) => {

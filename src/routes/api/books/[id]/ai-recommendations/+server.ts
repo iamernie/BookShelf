@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getAIRecommendationsForBook, addRecommendationToLibrary } from '$lib/server/services/recommendationService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { canReachBook } from '$lib/server/services/libraryShareService';
+import { getAIRecommendationsForBook, addRecommendationToLibrary } from '#lib/server/services/recommendationService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { canReachBook } from '#lib/server/services/libraryShareService.ts';
 
 /**
  * GET /api/books/[id]/ai-recommendations

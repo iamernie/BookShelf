@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { Bookmark, AlertTriangle } from 'lucide-svelte';
-	import StatusCard from '$lib/components/status/StatusCard.svelte';
-	import StatusModal from '$lib/components/status/StatusModal.svelte';
-	import { toasts } from '$lib/stores/toast';
+	import StatusCard from '#lib/components/status/StatusCard.svelte';
+	import StatusModal from '#lib/components/status/StatusModal.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	let { data } = $props();
 

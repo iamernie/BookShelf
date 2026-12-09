@@ -1,6 +1,6 @@
-import { db, tags, bookTags, seriesTags, authorTags, narratorTags, books, series, authors, narrators } from '$lib/server/db';
+import { db, tags, bookTags, seriesTags, authorTags, narratorTags, books, series, authors, narrators } from '#lib/server/db/index.ts';
 import { eq, like, asc, desc, sql, and } from 'drizzle-orm';
-import type { Tag } from '$lib/server/db/schema';
+import type { Tag } from '#lib/server/db/schema.ts';
 import { reachableBookCond, reachableEntityCond, type Viewer } from './libraryShareService';
 
 // Predefined colors for tags (matching V1)

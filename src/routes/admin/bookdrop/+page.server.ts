@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getQueueItems, getQueueStats, getSettings } from '$lib/server/services/bookdropService';
-import { isWatcherRunning } from '$lib/server/services/fileWatcherService';
-import { db, statuses, formats, genres } from '$lib/server/db';
+import { getQueueItems, getQueueStats, getSettings } from '#lib/server/services/bookdropService.ts';
+import { isWatcherRunning } from '#lib/server/services/fileWatcherService.ts';
+import { db, statuses, formats, genres } from '#lib/server/db/index.ts';
 import { asc } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ locals }) => {

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Grid, List, Library } from 'lucide-svelte';
-	import type { BrowseView } from '$lib/utils/browse';
+	import type { BrowseView } from '#lib/utils/browse.ts';
 
 	let {
 		view,

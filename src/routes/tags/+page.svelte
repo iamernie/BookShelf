@@ -3,9 +3,9 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { Search, Plus, Tag } from 'lucide-svelte';
-	import TagCard from '$lib/components/tag/TagCard.svelte';
-	import TagModal from '$lib/components/tag/TagModal.svelte';
-	import { toasts } from '$lib/stores/toast';
+	import TagCard from '#lib/components/tag/TagCard.svelte';
+	import TagModal from '#lib/components/tag/TagModal.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	let { data } = $props();
 

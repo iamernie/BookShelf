@@ -4,8 +4,8 @@
  * Manages reading progress sync between Kobo devices and BookShelf.
  */
 
-import { db } from '$lib/server/db';
-import { koboReadingState, koboSyncState, books, userBooks } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { koboReadingState, koboSyncState, books, userBooks } from '#lib/server/db/schema.ts';
 import { eq, and, isNull, or } from 'drizzle-orm';
 import { progressPercent as progressPercentOf } from './personalState';
 import { holdsBook } from './libraryShareService';

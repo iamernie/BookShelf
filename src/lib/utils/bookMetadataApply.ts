@@ -3,7 +3,7 @@
 // Callers pass in what the book already has plus the picker lists, and get back the values to apply,
 // the relations to append, the refreshed lists and the toast to show.
 
-import { findByNameKey } from '$lib/utils/nameNormalization';
+import { findByNameKey } from '#lib/utils/nameNormalization.ts';
 
 export interface MetadataResult {
 	provider: string;

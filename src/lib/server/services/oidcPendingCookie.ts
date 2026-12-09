@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { eq } from 'drizzle-orm';
-import { db, settings } from '$lib/server/db';
+import { db, settings } from '#lib/server/db/index.ts';
 import { DEFAULT_SETTINGS } from './settingsService';
 
 /**

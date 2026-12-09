@@ -10,7 +10,7 @@ import {
 	getBookDetails,
 	isLookupError,
 	type BookSearchResult
-} from '$lib/server/services/bookLookupService';
+} from '#lib/server/services/bookLookupService.ts';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const isbn = url.searchParams.get('isbn');

@@ -1,7 +1,7 @@
-import { db, books, authors, series, genres, narrators, tags, statuses, bookAuthors, bookTags, userBooks } from '$lib/server/db';
+import { db, books, authors, series, genres, narrators, tags, statuses, bookAuthors, bookTags, userBooks } from '#lib/server/db/index.ts';
 import { eq, sql, desc, asc, and, isNotNull, ne, gte, lt, or } from 'drizzle-orm';
-import { toLocalDate } from '$lib/utils/date';
-import { currentYearInAppTz } from '$lib/server/utils/appTime';
+import { toLocalDate } from '#lib/utils/date.ts';
+import { currentYearInAppTz } from '#lib/server/utils/appTime.ts';
 import { viewerBooks as vub } from './personalState';
 import { reachableBookCond, reachableEntityCond, type Viewer } from './libraryShareService';
 

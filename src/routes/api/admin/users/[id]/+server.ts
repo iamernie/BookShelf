@@ -7,7 +7,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getUserById, updateUser, deleteUser, unlockUser } from '$lib/server/services/userService';
+import { getUserById, updateUser, deleteUser, unlockUser } from '#lib/server/services/userService.ts';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	// Check admin permission

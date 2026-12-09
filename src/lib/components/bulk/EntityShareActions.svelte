@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
 	import { Globe, Lock, X } from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	// Share a series, author or narrator to the public library, and (admins) un-share it. The counts
 	// come from the load's dry run: shareable is the viewer's own promotable books, unshareable the

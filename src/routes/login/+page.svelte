@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto, invalidateAll } from '$app/navigation';
 	import { Mail, Lock, Eye, EyeOff, Loader2, AlertCircle, Info } from 'lucide-svelte';
-	import { APP_CONFIG } from '$lib/config/app';
+	import { APP_CONFIG } from '#lib/config/app.ts';
 
 	let { data } = $props();
 

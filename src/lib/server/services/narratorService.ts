@@ -1,10 +1,10 @@
-import { db, narrators, books, narratorTags, tags } from '$lib/server/db';
+import { db, narrators, books, narratorTags, tags } from '#lib/server/db/index.ts';
 import { eq, like, asc, desc, sql, and, inArray, getTableColumns, type SQL } from 'drizzle-orm';
 import { viewerBooks as vub } from './personalState';
 import { reachableBookCond, reachableEntityCond, canReachEntity, type Viewer } from './libraryShareService';
 import { repointAndConcatEntityNotes } from './entityNotesService';
 import { stripHtmlTags } from './metadataProviders/types';
-import { duplicateNameKey } from '$lib/server/utils/nameNormalization';
+import { duplicateNameKey } from '#lib/server/utils/nameNormalization.ts';
 
 // A narrator as served: the shared comments column is deprecated (2.31.0) and never read or written
 type NarratorType = Omit<typeof narrators.$inferSelect, 'comments'>;

@@ -6,8 +6,8 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { removeBookMediaSource } from '$lib/server/services/mediaSourceService';
-import { canEditBookCatalog, getBookAuthority } from '$lib/server/services/libraryShareService';
+import { removeBookMediaSource } from '#lib/server/services/mediaSourceService.ts';
+import { canEditBookCatalog, getBookAuthority } from '#lib/server/services/libraryShareService.ts';
 
 export const DELETE: RequestHandler = async ({ params, locals }) => {
 	if (!locals.user) {

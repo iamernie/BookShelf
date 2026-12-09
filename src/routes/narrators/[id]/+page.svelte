@@ -16,10 +16,10 @@
 		BookOpen,
 		X
 	} from 'lucide-svelte';
-	import EntityShareActions from '$lib/components/bulk/EntityShareActions.svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import { toasts } from '$lib/stores/toast';
-	import { formatDate } from '$lib/utils/date';
+	import EntityShareActions from '#lib/components/bulk/EntityShareActions.svelte';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import { formatDate } from '#lib/utils/date.ts';
 
 	let { data } = $props();
 

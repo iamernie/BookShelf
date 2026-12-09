@@ -1,4 +1,4 @@
-import type { WidgetType } from '$lib/server/services/widgetService';
+import type { WidgetType } from '#lib/server/services/widgetService.ts';
 
 /**
  * Public URLs for a widget key. Only built right after create/rotate,

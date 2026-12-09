@@ -1,7 +1,7 @@
-import { db, magicShelves, books, bookAuthors, bookSeries, bookTags, authors, series, tags, statuses, genres, formats, narrators } from '$lib/server/db';
-import type { MagicShelf, NewMagicShelf, Book } from '$lib/server/db/schema';
+import { db, magicShelves, books, bookAuthors, bookSeries, bookTags, authors, series, tags, statuses, genres, formats, narrators } from '#lib/server/db/index.ts';
+import type { MagicShelf, NewMagicShelf, Book } from '#lib/server/db/schema.ts';
 import { eq, and, or, like, gt, lt, gte, lte, isNull, isNotNull, inArray, notInArray, sql, desc, asc, type SQL } from 'drizzle-orm';
-import { todayInAppTz } from '$lib/server/utils/appTime';
+import { todayInAppTz } from '#lib/server/utils/appTime.ts';
 import { personalCols, overlayPersonal, viewerBooks } from './personalState';
 
 // ============================================

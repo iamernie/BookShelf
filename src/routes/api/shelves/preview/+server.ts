@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { previewFilter } from '$lib/server/services/magicShelfService';
+import { previewFilter } from '#lib/server/services/magicShelfService.ts';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) {

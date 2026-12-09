@@ -9,10 +9,10 @@
 import { json } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { books } from '$lib/server/db/schema';
-import { holdsBook } from '$lib/server/services/libraryShareService';
-import { getAbsProgressForUser } from '$lib/server/services/absConnectionService';
+import { db } from '#lib/server/db/index.ts';
+import { books } from '#lib/server/db/schema.ts';
+import { holdsBook } from '#lib/server/services/libraryShareService.ts';
+import { getAbsProgressForUser } from '#lib/server/services/absConnectionService.ts';
 
 const NONE = () => json({ ok: false, hasProgress: false }, { status: 404 });
 

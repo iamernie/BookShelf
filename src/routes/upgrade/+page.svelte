@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
 	import { CheckCircle, Circle, Loader2, AlertCircle, Database, Shield } from 'lucide-svelte';
-	import { APP_CONFIG } from '$lib/config/app';
+	import { APP_CONFIG } from '#lib/config/app.ts';
 
 	let { data } = $props();
 

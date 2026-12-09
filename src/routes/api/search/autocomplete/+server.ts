@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { autocomplete } from '$lib/server/services/searchService';
+import { autocomplete } from '#lib/server/services/searchService.ts';
 
 export const GET: RequestHandler = async ({ url, locals }) => {
 	const query = url.searchParams.get('q') || '';

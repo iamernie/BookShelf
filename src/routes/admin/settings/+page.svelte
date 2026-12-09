@@ -4,7 +4,7 @@
 		AlertCircle, Loader2, Database, Sparkles, Eye, EyeOff, FileText,
 		HelpCircle, UserPlus, KeyRound, Users, Shield, Mail, Send, Bell, Hash, Plug, Headphones, RefreshCw, Search
 	} from 'lucide-svelte';
-	import AbsLinkModal from '$lib/components/audiobook/AbsLinkModal.svelte';
+	import AbsLinkModal from '#lib/components/audiobook/AbsLinkModal.svelte';
 
 	interface Placeholder {
 		placeholder: string;

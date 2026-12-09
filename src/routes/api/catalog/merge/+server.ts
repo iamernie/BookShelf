@@ -1,6 +1,6 @@
 import { json, error, isHttpError } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	books,
 	bookAuthors,
@@ -13,11 +13,11 @@ import {
 	tags,
 	narrators,
 	formats
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { eq, inArray } from 'drizzle-orm';
-import { log } from '$lib/server/services/loggerService';
-import { isAdmin } from '$lib/server/services/permissionService';
-import { repointAndConcatEntityNotes } from '$lib/server/services/entityNotesService';
+import { log } from '#lib/server/services/loggerService.ts';
+import { isAdmin } from '#lib/server/services/permissionService.ts';
+import { repointAndConcatEntityNotes } from '#lib/server/services/entityNotesService.ts';
 
 // Merges rewrite the shared catalog for every user: admin-only, as the author and narrator merges.
 // Everything runs in one transaction, and every user's notes on a merged-away author, series or

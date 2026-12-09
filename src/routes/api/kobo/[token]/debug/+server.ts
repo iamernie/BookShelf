@@ -9,10 +9,10 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateToken, getKoboTagId, getKoboTaggedBooks, getUnsyncedBooks, getUnsyncedReadingStates } from '$lib/server/services/koboService';
-import { generateNewEntitlement, generateChangedReadingState } from '$lib/server/services/koboEntitlementService';
-import { db } from '$lib/server/db';
-import { books, bookTags, tags, koboSyncState, koboReadingState } from '$lib/server/db/schema';
+import { validateToken, getKoboTagId, getKoboTaggedBooks, getUnsyncedBooks, getUnsyncedReadingStates } from '#lib/server/services/koboService.ts';
+import { generateNewEntitlement, generateChangedReadingState } from '#lib/server/services/koboEntitlementService.ts';
+import { db } from '#lib/server/db/index.ts';
+import { books, bookTags, tags, koboSyncState, koboReadingState } from '#lib/server/db/schema.ts';
 import { eq, and } from 'drizzle-orm';
 
 export const GET: RequestHandler = async ({ params }) => {

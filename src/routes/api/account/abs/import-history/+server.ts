@@ -11,7 +11,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { importListeningHistory } from '$lib/server/services/absMemberSyncService';
+import { importListeningHistory } from '#lib/server/services/absMemberSyncService.ts';
 
 function gate(user: App.Locals['user']): Response | null {
 	if (!user) return json({ message: 'Unauthorized' }, { status: 401 });

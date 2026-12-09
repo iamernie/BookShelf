@@ -3,7 +3,7 @@
  * output can be dropped into an iframe on any site.
  */
 
-import { currentYearInAppTz } from '$lib/server/utils/appTime';
+import { currentYearInAppTz } from '#lib/server/utils/appTime.ts';
 import type {
 	WidgetBook,
 	WidgetData,
@@ -11,7 +11,7 @@ import type {
 	WidgetStats,
 	WidgetTheme,
 	WidgetType
-} from '$lib/server/services/widgetService';
+} from '#lib/server/services/widgetService.ts';
 
 export function escapeHtml(str: string): string {
 	return str

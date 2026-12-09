@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { logout } from '$lib/server/services/authService';
+import { logout } from '#lib/server/services/authService.ts';
 
 export const POST: RequestHandler = async ({ cookies }) => {
 	const sessionId = cookies.get('session');

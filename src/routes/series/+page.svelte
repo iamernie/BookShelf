@@ -2,17 +2,17 @@
 	import { goto, invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
-	import SeriesCard from '$lib/components/series/SeriesCard.svelte';
-	import SeriesRow from '$lib/components/series/SeriesRow.svelte';
-	import ListHeader from '$lib/components/ui/ListHeader.svelte';
-	import SortSelect from '$lib/components/ui/SortSelect.svelte';
-	import ViewToggle from '$lib/components/ui/ViewToggle.svelte';
-	import PageSizeSelect from '$lib/components/ui/PageSizeSelect.svelte';
-	import SeriesModal from '$lib/components/series/SeriesModal.svelte';
+	import SeriesCard from '#lib/components/series/SeriesCard.svelte';
+	import SeriesRow from '#lib/components/series/SeriesRow.svelte';
+	import ListHeader from '#lib/components/ui/ListHeader.svelte';
+	import SortSelect from '#lib/components/ui/SortSelect.svelte';
+	import ViewToggle from '#lib/components/ui/ViewToggle.svelte';
+	import PageSizeSelect from '#lib/components/ui/PageSizeSelect.svelte';
+	import SeriesModal from '#lib/components/series/SeriesModal.svelte';
 	import { Search, Plus, ChevronLeft, ChevronRight, Headphones } from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import type { Series } from '$lib/server/db/schema';
-	import { BROWSE_SURFACES, applySort, nextSort, saveBrowsePrefs, type BrowseView, type SortOrder } from '$lib/utils/browse';
+	import { toasts } from '#lib/stores/toast.ts';
+	import type { Series } from '#lib/server/db/schema.ts';
+	import { BROWSE_SURFACES, applySort, nextSort, saveBrowsePrefs, type BrowseView, type SortOrder } from '#lib/utils/browse.ts';
 
 	let { data } = $props();
 
@@ -32,7 +32,7 @@
 	});
 
 	function handleSearch() {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		if (searchInput) {
 			params.set('search', searchInput);
 		} else {
@@ -43,14 +43,14 @@
 	}
 
 	function goToPage(pageNum: number) {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		params.set('page', pageNum.toString());
 		goto(`/series?${params.toString()}`);
 	}
 
 	function applySortChoice(sort: string, order: SortOrder) {
 		saveBrowsePrefs('series', { sort, order });
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		applySort(params, sort, order);
 		goto(`/series?${params.toString()}`);
 	}
@@ -67,7 +67,7 @@
 
 	function setLimit(limit: number) {
 		saveBrowsePrefs('series', { limit });
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		params.set('limit', String(limit));
 		params.delete('page');
 		goto(`/series?${params.toString()}`);

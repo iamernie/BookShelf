@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { X, Headphones, ExternalLink, Loader2 } from 'lucide-svelte';
 	import { fade, scale } from 'svelte/transition';
-	import { pushLayer } from '$lib/utils/layers';
+	import { pushLayer } from '#lib/utils/layers.ts';
 
 	interface Props {
 		open: boolean;

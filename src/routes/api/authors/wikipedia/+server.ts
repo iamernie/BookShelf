@@ -6,7 +6,7 @@ import {
 	searchFandom,
 	getAvailableSources,
 	type WikiSource
-} from '$lib/server/services/wikipediaService';
+} from '#lib/server/services/wikipediaService.ts';
 
 /**
  * GET /api/authors/wikipedia

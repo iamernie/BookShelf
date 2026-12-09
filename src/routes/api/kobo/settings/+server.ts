@@ -16,8 +16,8 @@ import {
 	regenerateToken,
 	deleteKoboSettings,
 	getDevices
-} from '$lib/server/services/koboService';
-import { getSyncStats } from '$lib/server/services/koboSyncService';
+} from '#lib/server/services/koboService.ts';
+import { getSyncStats } from '#lib/server/services/koboSyncService.ts';
 
 export const GET: RequestHandler = async ({ locals, url }) => {
 	if (!locals.user) {

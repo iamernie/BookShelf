@@ -7,12 +7,12 @@
 		Music, Check, AlertCircle, Star, Tag, Database,
 		Calendar, Globe, AlertTriangle, Link, Plus
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import MetadataSearchModal from '$lib/components/book/MetadataSearchModal.svelte';
-	import { applyMetadataResult, metadataApplyToast, type MetadataResult } from '$lib/utils/bookMetadataApply';
-	import { findByNameKey, nameMatchesSearch } from '$lib/utils/nameNormalization';
-	import { pushLayer } from '$lib/utils/layers';
-	import { confirmDiscard, guardNavigation, sortedIds, trackDirty } from '$lib/utils/unsavedChanges';
+	import { toasts } from '#lib/stores/toast.ts';
+	import MetadataSearchModal from '#lib/components/book/MetadataSearchModal.svelte';
+	import { applyMetadataResult, metadataApplyToast, type MetadataResult } from '#lib/utils/bookMetadataApply.ts';
+	import { findByNameKey, nameMatchesSearch } from '#lib/utils/nameNormalization.ts';
+	import { pushLayer } from '#lib/utils/layers.ts';
+	import { confirmDiscard, guardNavigation, sortedIds, trackDirty } from '#lib/utils/unsavedChanges.ts';
 
 	let { data } = $props();
 

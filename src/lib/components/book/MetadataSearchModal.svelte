@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { X, Search, Loader2, Check, ExternalLink, Star, Book, Database } from 'lucide-svelte';
 	import { fade, scale } from 'svelte/transition';
-	import { pushLayer } from '$lib/utils/layers';
+	import { pushLayer } from '#lib/utils/layers.ts';
 
 	interface MetadataResult {
 		provider: string;

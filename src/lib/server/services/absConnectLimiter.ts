@@ -1,4 +1,4 @@
-import { checkRateLimit, type RateLimitResult } from '$lib/server/middleware/rateLimiter';
+import { checkRateLimit, type RateLimitResult } from '#lib/server/middleware/rateLimiter.ts';
 
 /**
  * Connect attempts (self-connect and admin Assign), keyed by the ACTING user, never by IP: a

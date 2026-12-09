@@ -1,27 +1,27 @@
 <script lang="ts">
 	import { goto, invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { untrack } from 'svelte';
 	import { BookOpen, Plus, Search, ChevronLeft, ChevronRight, SlidersHorizontal, SquareCheck } from 'lucide-svelte';
-	import BookCard from '$lib/components/book/BookCard.svelte';
-	import BookGrid from '$lib/components/book/BookGrid.svelte';
-	import BookRow from '$lib/components/book/BookRow.svelte';
-	import BookListHeader from '$lib/components/book/BookListHeader.svelte';
-	import BookModal from '$lib/components/book/BookModal.svelte';
-	import BookFilters from '$lib/components/book/BookFilters.svelte';
-	import ViewToggle from '$lib/components/ui/ViewToggle.svelte';
-	import SortSelect from '$lib/components/ui/SortSelect.svelte';
-	import PageSizeSelect from '$lib/components/ui/PageSizeSelect.svelte';
-	import BulkActionBar from '$lib/components/bulk/BulkActionBar.svelte';
-	import BulkTagModal from '$lib/components/bulk/BulkTagModal.svelte';
-	import BulkStatusModal from '$lib/components/bulk/BulkStatusModal.svelte';
-	import BulkDeleteModal from '$lib/components/bulk/BulkDeleteModal.svelte';
-	import { toasts } from '$lib/stores/toast';
-	import { selectedBooks, hasSelection, selectedIds } from '$lib/stores/selection';
-	import type { BookWithRelations } from '$lib/server/services/bookService';
-	import type { BookCardData } from '$lib/types';
-	import { BROWSE_SURFACES, applySort, nextSort, saveBrowsePrefs, type BrowseView, type SortOrder } from '$lib/utils/browse';
+	import BookCard from '#lib/components/book/BookCard.svelte';
+	import BookGrid from '#lib/components/book/BookGrid.svelte';
+	import BookRow from '#lib/components/book/BookRow.svelte';
+	import BookListHeader from '#lib/components/book/BookListHeader.svelte';
+	import BookModal from '#lib/components/book/BookModal.svelte';
+	import BookFilters from '#lib/components/book/BookFilters.svelte';
+	import ViewToggle from '#lib/components/ui/ViewToggle.svelte';
+	import SortSelect from '#lib/components/ui/SortSelect.svelte';
+	import PageSizeSelect from '#lib/components/ui/PageSizeSelect.svelte';
+	import BulkActionBar from '#lib/components/bulk/BulkActionBar.svelte';
+	import BulkTagModal from '#lib/components/bulk/BulkTagModal.svelte';
+	import BulkStatusModal from '#lib/components/bulk/BulkStatusModal.svelte';
+	import BulkDeleteModal from '#lib/components/bulk/BulkDeleteModal.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import { selectedBooks, hasSelection, selectedIds } from '#lib/stores/selection.ts';
+	import type { BookWithRelations } from '#lib/server/services/bookService.ts';
+	import type { BookCardData } from '#lib/types/index.ts';
+	import { BROWSE_SURFACES, applySort, nextSort, saveBrowsePrefs, type BrowseView, type SortOrder } from '#lib/utils/browse.ts';
 
 	// Convert BookWithRelations to BookCardData for row/card components
 	function toBookCardData(book: BookWithRelations): BookCardData {
@@ -166,7 +166,7 @@
 	});
 
 	function handleSearch() {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		if (searchInput) {
 			params.set('search', searchInput);
 		} else {
@@ -177,7 +177,7 @@
 	}
 
 	function goToPage(pageNum: number) {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		params.set('page', pageNum.toString());
 		goto(`/books?${params.toString()}`);
 	}
@@ -234,7 +234,7 @@
 	// One handler for the dropdown and the headers: always writes sort AND order, saves the choice
 	function applySortChoice(sort: string, order: SortOrder) {
 		saveBrowsePrefs('books', { sort, order });
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		applySort(params, sort, order);
 		goto(`/books?${params.toString()}`);
 	}
@@ -251,7 +251,7 @@
 
 	function setLimit(limit: number) {
 		saveBrowsePrefs('books', { limit });
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		params.set('limit', String(limit));
 		params.delete('page');
 		goto(`/books?${params.toString()}`);

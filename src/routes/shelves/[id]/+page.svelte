@@ -2,11 +2,11 @@
 	import { ArrowLeft, Library, Edit, Settings } from 'lucide-svelte';
 	import { goto, invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
-	import BookCard from '$lib/components/book/BookCard.svelte';
-	import BookGrid from '$lib/components/book/BookGrid.svelte';
-	import ShelfModal from '$lib/components/shelves/ShelfModal.svelte';
-	import type { BookCardData } from '$lib/types';
-	import type { FilterConfig } from '$lib/server/services/magicShelfService';
+	import BookCard from '#lib/components/book/BookCard.svelte';
+	import BookGrid from '#lib/components/book/BookGrid.svelte';
+	import ShelfModal from '#lib/components/shelves/ShelfModal.svelte';
+	import type { BookCardData } from '#lib/types/index.ts';
+	import type { FilterConfig } from '#lib/server/services/magicShelfService.ts';
 
 	let { data } = $props();
 
@@ -37,7 +37,7 @@
 	}
 
 	function changePage(newPage: number) {
-		const url = new URL(page.url);
+		const url = new URL(page.url.toString());
 		url.searchParams.set('page', newPage.toString());
 		goto(url.pathname + url.search);
 	}

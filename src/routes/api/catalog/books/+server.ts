@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db, books, bookAuthors, bookSeries, bookTags, userBooks } from '$lib/server/db';
+import { db, books, bookAuthors, bookSeries, bookTags, userBooks } from '#lib/server/db/index.ts';
 import { and, eq, inArray } from 'drizzle-orm';
-import { reachableBookCond } from '$lib/server/services/libraryShareService';
+import { reachableBookCond } from '#lib/server/services/libraryShareService.ts';
 
 /**
  * Get book IDs associated with specific catalog entities

@@ -8,8 +8,8 @@ import {
 	generateSlug,
 	isSlugUnique,
 	normalizeProviderGroupFields
-} from '$lib/server/services/oidcService';
-import { lastProviderRefusal } from '$lib/server/services/localLoginService';
+} from '#lib/server/services/oidcService.ts';
+import { lastProviderRefusal } from '#lib/server/services/localLoginService.ts';
 
 // GET /api/admin/oidc/providers/[id] - Get single provider
 export const GET: RequestHandler = async ({ params, locals }) => {
@@ -54,7 +54,7 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 	// Password sign-in off: the last enabled provider can't be switched off (F3)
 	if (data.enabled === false || data.enabled === 0) {
 		const refusal = await lastProviderRefusal(id);
-		if (refusal) throw error(409, { message: refusal, code: 'last_sso_provider' });
+		if (refusal) throw error(409, refusal, { code: 'last_sso_provider' });
 	}
 
 	// Handle slug update
@@ -137,7 +137,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
 
 	// Password sign-in off: the last enabled provider can't be deleted (F3); its links would cascade away
 	const refusal = await lastProviderRefusal(id);
-	if (refusal) throw error(409, { message: refusal, code: 'last_sso_provider' });
+	if (refusal) throw error(409, refusal, { code: 'last_sso_provider' });
 
 	const success = await deleteProvider(id);
 

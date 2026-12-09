@@ -5,7 +5,7 @@
 	 */
 	import LucideIcon from './LucideIcon.svelte';
 	import { X } from 'lucide-svelte';
-	import { pushLayer } from '$lib/utils/layers';
+	import { pushLayer } from '#lib/utils/layers.ts';
 
 	// Common Lucide icons for selection
 	const DEFAULT_ICONS = [

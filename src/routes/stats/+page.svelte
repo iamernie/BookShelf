@@ -16,8 +16,8 @@
 		Target,
 		TrendingUp
 	} from 'lucide-svelte';
-	import { formatDate } from '$lib/utils/date';
-	import ReadingHeatmap from '$lib/components/stats/ReadingHeatmap.svelte';
+	import { formatDate } from '#lib/utils/date.ts';
+	import ReadingHeatmap from '#lib/components/stats/ReadingHeatmap.svelte';
 
 	let { data } = $props();
 	const stats = data.stats;

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { sortOptions, type BrowseSurface, type SortOrder } from '$lib/utils/browse';
+	import { sortOptions, type BrowseSurface, type SortOrder } from '#lib/utils/browse.ts';
 
 	let {
 		surface,

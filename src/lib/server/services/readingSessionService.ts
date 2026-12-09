@@ -5,12 +5,12 @@
  * Sessions are started when a user opens a book in the reader and ended when they close it.
  */
 
-import { db } from '$lib/server/db';
-import { readingSessions, books } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { readingSessions, books } from '#lib/server/db/schema.ts';
 import { eq, and, gte, lt, lte, desc, sql, isNull } from 'drizzle-orm';
 import { getAbsListeningByDay } from './absService';
 import { readableConnection } from './absConnectionService';
-import { addDays, dateInAppTz, isDateOnlyString, startOfDayInAppTz, todayInAppTz } from '$lib/server/utils/appTime';
+import { addDays, dateInAppTz, isDateOnlyString, startOfDayInAppTz, todayInAppTz } from '#lib/server/utils/appTime.ts';
 
 export interface ReadingSessionData {
 	id: number;

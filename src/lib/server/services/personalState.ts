@@ -4,10 +4,10 @@
  * goes through personalCols / personalJoinSql / overlayPersonal so a viewer only ever sees their
  * own state; a book without a row for the viewer reads as having none.
  */
-import { db, books, userBooks, statuses } from '$lib/server/db';
+import { db, books, userBooks, statuses } from '#lib/server/db/index.ts';
 import { alias } from 'drizzle-orm/sqlite-core';
 import { and, eq, inArray, sql, type SQL } from 'drizzle-orm';
-import type { Book } from '$lib/server/db/schema';
+import type { Book } from '#lib/server/db/schema.ts';
 import { holdsBook } from './libraryShareService';
 
 /** The viewer's user_books row, aliased so it never collides with other user_books joins */

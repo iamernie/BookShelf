@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { db, statuses, genres, formats, authors, series, tags, narrators } from '$lib/server/db';
+import { db, statuses, genres, formats, authors, series, tags, narrators } from '#lib/server/db/index.ts';
 import { asc, sql } from 'drizzle-orm';
-import { reachableEntityCond } from '$lib/server/services/libraryShareService';
+import { reachableEntityCond } from '#lib/server/services/libraryShareService.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	// Load all options for the rule builder; entity pickers list only what the viewer can see

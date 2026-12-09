@@ -1,11 +1,11 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getBooks, createBook, getStatuses, getGenres, getFormats, getNarrators, getTags, getAllAuthors, getAllSeries, AbsItemAlreadyLinkedError } from '$lib/server/services/bookService';
-import { canReachBook } from '$lib/server/services/libraryShareService';
-import { notifyBookAdded } from '$lib/server/services/notificationService';
-import { downloadCoverImage } from '$lib/server/services/coverService';
-import { getAuthorById } from '$lib/server/services/authorService';
-import { canManagePublicLibrary, hasPermission, Permission } from '$lib/server/services/permissionService';
+import { getBooks, createBook, getStatuses, getGenres, getFormats, getNarrators, getTags, getAllAuthors, getAllSeries, AbsItemAlreadyLinkedError } from '#lib/server/services/bookService.ts';
+import { canReachBook } from '#lib/server/services/libraryShareService.ts';
+import { notifyBookAdded } from '#lib/server/services/notificationService.ts';
+import { downloadCoverImage } from '#lib/server/services/coverService.ts';
+import { getAuthorById } from '#lib/server/services/authorService.ts';
+import { canManagePublicLibrary, hasPermission, Permission } from '#lib/server/services/permissionService.ts';
 
 export const GET: RequestHandler = async ({ url, locals }) => {
 	const page = parseInt(url.searchParams.get('page') || '1');

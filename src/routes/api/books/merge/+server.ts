@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { mergeBooks } from '$lib/server/services/bookService';
+import { mergeBooks } from '#lib/server/services/bookService.ts';
 
 /**
  * POST /api/books/merge

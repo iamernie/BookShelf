@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { X, Library, Eye, BookOpen } from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import { pushLayer } from '$lib/utils/layers';
-	import { guardedClose, trackDirty } from '$lib/utils/unsavedChanges';
+	import { toasts } from '#lib/stores/toast.ts';
+	import { pushLayer } from '#lib/utils/layers.ts';
+	import { guardedClose, trackDirty } from '#lib/utils/unsavedChanges.ts';
 	import ShelfRuleBuilder from './ShelfRuleBuilder.svelte';
-	import type { FilterConfig, FilterGroup } from '$lib/server/services/magicShelfService';
+	import type { FilterConfig, FilterGroup } from '#lib/server/services/magicShelfService.ts';
 
 	interface OptionItem {
 		id: number;

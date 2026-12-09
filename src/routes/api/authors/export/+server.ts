@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { exportAuthorsToCSV } from '$lib/server/services/authorService';
+import { exportAuthorsToCSV } from '#lib/server/services/authorService.ts';
 
 /**
  * GET /api/authors/export

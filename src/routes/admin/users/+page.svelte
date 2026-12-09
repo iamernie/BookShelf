@@ -22,7 +22,7 @@
 		Loader2,
 		ArrowUpDown
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	let { data } = $props();
 
@@ -60,7 +60,7 @@
 	function handleSearch() {
 		clearTimeout(searchTimeout);
 		searchTimeout = setTimeout(() => {
-			const url = new URL(page.url);
+			const url = new URL(page.url.toString());
 			if (searchQuery) {
 				url.searchParams.set('search', searchQuery);
 			} else {
@@ -72,7 +72,7 @@
 	}
 
 	function handleSort(field: string) {
-		const url = new URL(page.url);
+		const url = new URL(page.url.toString());
 		const currentSort = url.searchParams.get('sortBy');
 		const currentOrder = url.searchParams.get('sortOrder') || 'desc';
 
@@ -86,7 +86,7 @@
 	}
 
 	function goToPage(pageNum: number) {
-		const url = new URL(page.url);
+		const url = new URL(page.url.toString());
 		url.searchParams.set('page', pageNum.toString());
 		goto(url.toString(), { replaceState: true });
 	}

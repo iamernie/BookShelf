@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getSetting } from '$lib/server/services/settingsService';
-import { isEmailConfigured } from '$lib/server/services/emailService';
+import { getSetting } from '#lib/server/services/settingsService.ts';
+import { isEmailConfigured } from '#lib/server/services/emailService.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	// If already logged in, redirect to home

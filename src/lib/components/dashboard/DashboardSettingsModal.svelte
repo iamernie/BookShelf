@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fade, scale } from 'svelte/transition';
 	import { X, GripVertical, Sparkles } from 'lucide-svelte';
-	import type { DashboardConfig, DashboardSection, DashboardSectionId } from '$lib/server/services/userPreferencesService';
+	import type { DashboardConfig, DashboardSection, DashboardSectionId } from '#lib/server/services/userPreferencesService.ts';
 
 	interface Props {
 		open: boolean;

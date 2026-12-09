@@ -1,8 +1,8 @@
-import { db, libraryShares, users, books, userBooks, bookSeries, bookAuthors } from '$lib/server/db';
+import { db, libraryShares, users, books, userBooks, bookSeries, bookAuthors } from '#lib/server/db/index.ts';
 import { eq, and, or, inArray, sql, type SQL } from 'drizzle-orm';
-import type { LibrarySharePermission } from '$lib/server/db/schema';
-import { getSettingAs } from '$lib/server/services/settingsService';
-import { canManagePublicLibrary, hasPermission, isAdmin, isLibrarianOrAbove, Permission } from '$lib/server/services/permissionService';
+import type { LibrarySharePermission } from '#lib/server/db/schema.ts';
+import { getSettingAs } from '#lib/server/services/settingsService.ts';
+import { canManagePublicLibrary, hasPermission, isAdmin, isLibrarianOrAbove, Permission } from '#lib/server/services/permissionService.ts';
 
 /** Who is looking: the role decides the catalog-manager branch, the id everything else */
 export type Viewer = { id: number; role: string | null } | null | undefined;

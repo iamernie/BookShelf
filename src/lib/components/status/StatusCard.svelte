@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { BookOpen } from 'lucide-svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
 
 	let {
 		status,

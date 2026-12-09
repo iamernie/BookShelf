@@ -19,9 +19,9 @@
 		Link,
 		Trash2
 	} from 'lucide-svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import { toasts } from '$lib/stores/toast';
-	import { formatDate, toInputDate } from '$lib/utils/date';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import { formatDate, toInputDate } from '#lib/utils/date.ts';
 
 	interface WikiSearchResult {
 		title: string;

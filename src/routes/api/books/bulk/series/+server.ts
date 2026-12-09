@@ -1,9 +1,9 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db, bookSeries } from '$lib/server/db';
+import { db, bookSeries } from '#lib/server/db/index.ts';
 import { eq, and, inArray } from 'drizzle-orm';
-import { canEditBookCatalog, partitionBooks } from '$lib/server/services/libraryShareService';
-import { recomputeSeriesStatuses } from '$lib/server/services/statusService';
+import { canEditBookCatalog, partitionBooks } from '#lib/server/services/libraryShareService.ts';
+import { recomputeSeriesStatuses } from '#lib/server/services/statusService.ts';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) {

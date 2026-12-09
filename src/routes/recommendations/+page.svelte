@@ -12,7 +12,7 @@
 		Check,
 		AlertCircle
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	let { data } = $props();
 

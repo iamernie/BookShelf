@@ -1,14 +1,14 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getBookById, updateBook, deleteBook, AbsItemAlreadyLinkedError } from '$lib/server/services/bookService';
-import { removeBookFromUserLibrary, getUserBook } from '$lib/server/services/userBookService';
-import { canManagePublicLibrary } from '$lib/server/services/permissionService';
-import { canReachBook, canViewBook, canEditBookCatalog, canDeleteBook, hideOwnerFrom } from '$lib/server/services/libraryShareService';
-import { applyStatusChange } from '$lib/server/services/statusService';
-import { downloadCoverImage } from '$lib/server/services/coverService';
-import { applyAbsTagParity } from '$lib/server/services/absService';
-import { overlayPersonal, writePersonal, hasPersonal, type PersonalWrite } from '$lib/server/services/personalState';
-import { db, books } from '$lib/server/db';
+import { getBookById, updateBook, deleteBook, AbsItemAlreadyLinkedError } from '#lib/server/services/bookService.ts';
+import { removeBookFromUserLibrary, getUserBook } from '#lib/server/services/userBookService.ts';
+import { canManagePublicLibrary } from '#lib/server/services/permissionService.ts';
+import { canReachBook, canViewBook, canEditBookCatalog, canDeleteBook, hideOwnerFrom } from '#lib/server/services/libraryShareService.ts';
+import { applyStatusChange } from '#lib/server/services/statusService.ts';
+import { downloadCoverImage } from '#lib/server/services/coverService.ts';
+import { applyAbsTagParity } from '#lib/server/services/absService.ts';
+import { overlayPersonal, writePersonal, hasPersonal, type PersonalWrite } from '#lib/server/services/personalState.ts';
+import { db, books } from '#lib/server/db/index.ts';
 import { eq } from 'drizzle-orm';
 
 // One ABS item, one book; the other book's title is only shown to users who can see that book

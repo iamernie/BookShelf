@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { canManageEntities } from '$lib/server/services/permissionService';
-import { getGenreById, updateGenre, deleteGenre, getBooksInGenre } from '$lib/server/services/genreService';
+import { canManageEntities } from '#lib/server/services/permissionService.ts';
+import { getGenreById, updateGenre, deleteGenre, getBooksInGenre } from '#lib/server/services/genreService.ts';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	const id = parseInt(params.id);

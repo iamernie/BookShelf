@@ -6,10 +6,10 @@
  * day - auto-stamped reading dates, day bucketing, year/month roll-overs - goes
  * through these helpers instead, using an explicit Intl timeZone.
  *
- * Never import this from $lib/utils/ or any client code.
+ * Never import this from #lib/utils/ or any client code.
  */
 
-import { createLogger } from '$lib/server/services/loggerService';
+import { createLogger } from '#lib/server/services/loggerService.ts';
 
 const log = createLogger('appTime');
 

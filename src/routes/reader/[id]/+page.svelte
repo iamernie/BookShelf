@@ -12,8 +12,8 @@
 		X,
 		Loader2
 	} from 'lucide-svelte';
-	import PdfReader from '$lib/components/reader/PdfReader.svelte';
-	import CbzReader from '$lib/components/reader/CbzReader.svelte';
+	import PdfReader from '#lib/components/reader/PdfReader.svelte';
+	import CbzReader from '#lib/components/reader/CbzReader.svelte';
 
 	interface PageData {
 		book: {

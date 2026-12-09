@@ -11,7 +11,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { startRefresh } from '$lib/server/services/audibleSuggestService';
+import { startRefresh } from '#lib/server/services/audibleSuggestService.ts';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
 	if (!locals.user || locals.user.role !== 'admin') {

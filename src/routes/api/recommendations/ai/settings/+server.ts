@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getAISettings, saveAISettings, testAIConnection } from '$lib/server/services/recommendationService';
+import { getAISettings, saveAISettings, testAIConnection } from '#lib/server/services/recommendationService.ts';
 
 // GET - Get AI settings (admin only)
 export const GET: RequestHandler = async ({ locals }) => {

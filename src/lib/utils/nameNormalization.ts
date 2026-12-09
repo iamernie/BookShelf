@@ -9,7 +9,7 @@
  * (before all whitespace is removed), so callers can drop word-level noise
  * such as a leading "the".
  *
- * Pure, so client code (pickers, metadata apply) shares it; server code imports it via $lib/server/utils/nameNormalization.
+ * Pure, so client code (pickers, metadata apply) shares it; server code imports it via #lib/server/utils/nameNormalization.
  */
 export function duplicateNameKey(name: string, refine?: (spaced: string) => string): string {
 	let spaced = name

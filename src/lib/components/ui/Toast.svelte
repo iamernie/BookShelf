@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { X, CheckCircle, AlertCircle, AlertTriangle, Info } from 'lucide-svelte';
-	import type { Toast } from '$stores/toast';
-	import { toasts } from '$stores/toast';
+	import type { Toast } from '#lib/stores/toast.ts';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	let { toast }: { toast: Toast } = $props();
 

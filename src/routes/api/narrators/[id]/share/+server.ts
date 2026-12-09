@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestEvent, RequestHandler } from './$types';
-import { canReachEntity, promoteEntityBooks, unshareEntityBooks } from '$lib/server/services/libraryShareService';
-import { isAdmin } from '$lib/server/services/permissionService';
+import { canReachEntity, promoteEntityBooks, unshareEntityBooks } from '#lib/server/services/libraryShareService.ts';
+import { isAdmin } from '#lib/server/services/permissionService.ts';
 
 // The caller and a narrator they can reach: 401 without a session, 404 when missing or out of reach
 async function reached({ params, locals }: RequestEvent) {

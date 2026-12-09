@@ -1,5 +1,5 @@
-import { db, bookSeries, books, series, statuses, userBooks } from '$lib/server/db';
-import { userPreferences } from '$lib/server/db/schema';
+import { db, bookSeries, books, series, statuses, userBooks } from '#lib/server/db/index.ts';
+import { userPreferences } from '#lib/server/db/schema.ts';
 import { eq, and, inArray } from 'drizzle-orm';
 import { getSetting, getSettingAs } from './settingsService';
 

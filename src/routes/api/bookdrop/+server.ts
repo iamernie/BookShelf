@@ -6,12 +6,12 @@ import {
 	getSettings,
 	saveSettings,
 	clearQueue
-} from '$lib/server/services/bookdropService';
+} from '#lib/server/services/bookdropService.ts';
 import {
 	startWatcher,
 	stopWatcher,
 	isWatcherRunning
-} from '$lib/server/services/fileWatcherService';
+} from '#lib/server/services/fileWatcherService.ts';
 
 // GET /api/bookdrop - Get queue items and stats
 export const GET: RequestHandler = async ({ url, locals }) => {

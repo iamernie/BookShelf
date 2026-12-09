@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getAllShelves, createShelf, getShelfBookCounts } from '$lib/server/services/magicShelfService';
+import { getAllShelves, createShelf, getShelfBookCounts } from '#lib/server/services/magicShelfService.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	if (!locals.user) {

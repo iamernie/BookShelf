@@ -16,9 +16,9 @@ import {
 	type GroupGateDeps,
 	type ProvisionDeps
 } from './oidcService';
-import type { users } from '$lib/server/db';
-import type { UserOidcLink } from '$lib/server/db/schema';
-import { getSessionCookieOptions, shouldUseSecureCookies } from '$lib/server/utils/cookies';
+import type { users } from '#lib/server/db/index.ts';
+import type { UserOidcLink } from '#lib/server/db/schema.ts';
+import { getSessionCookieOptions, shouldUseSecureCookies } from '#lib/server/utils/cookies.ts';
 import { OIDC_PENDING_COOKIE, signPendingCookie } from './oidcPendingCookie';
 
 /**

@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getShareableUsers } from '$lib/server/services/libraryShareService';
-import { isAdmin } from '$lib/server/services/permissionService';
+import { getShareableUsers } from '#lib/server/services/libraryShareService.ts';
+import { isAdmin } from '#lib/server/services/permissionService.ts';
 
 /**
  * GET /api/library/shares/users

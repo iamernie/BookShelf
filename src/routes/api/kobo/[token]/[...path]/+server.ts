@@ -9,7 +9,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateToken } from '$lib/server/services/koboService';
+import { validateToken } from '#lib/server/services/koboService.ts';
 
 // Base URL for Kobo store API
 const KOBO_API_BASE = 'https://storeapi.kobo.com';

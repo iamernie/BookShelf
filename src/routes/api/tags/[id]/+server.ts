@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { canManageEntities } from '$lib/server/services/permissionService';
-import { getTagById, updateTag, deleteTag, getBooksWithTag, getSeriesWithTag, TAG_COLORS } from '$lib/server/services/tagService';
+import { canManageEntities } from '#lib/server/services/permissionService.ts';
+import { getTagById, updateTag, deleteTag, getBooksWithTag, getSeriesWithTag, TAG_COLORS } from '#lib/server/services/tagService.ts';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	const id = parseInt(params.id);

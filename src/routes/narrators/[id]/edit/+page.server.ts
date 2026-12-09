@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { canManageEntities } from '$lib/server/services/permissionService';
-import { getNarratorById, getNarratorTags } from '$lib/server/services/narratorService';
-import { getAllTags } from '$lib/server/services/tagService';
+import { canManageEntities } from '#lib/server/services/permissionService.ts';
+import { getNarratorById, getNarratorTags } from '#lib/server/services/narratorService.ts';
+import { getAllTags } from '#lib/server/services/tagService.ts';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	if (!canManageEntities(locals.user ?? null)) {

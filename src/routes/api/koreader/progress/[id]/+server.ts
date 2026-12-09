@@ -8,10 +8,10 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { koreaderProgress } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { koreaderProgress } from '#lib/server/db/schema.ts';
 import { eq, and } from 'drizzle-orm';
-import { forgetManualHash } from '$lib/server/services/ebookHashService';
+import { forgetManualHash } from '#lib/server/services/ebookHashService.ts';
 
 export const DELETE: RequestHandler = async ({ params, locals }) => {
 	if (!locals.user) {

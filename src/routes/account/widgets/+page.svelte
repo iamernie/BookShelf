@@ -20,7 +20,7 @@
 		ListOrdered,
 		CalendarClock
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	type WidgetType = 'currently-reading' | 'recent-reads' | 'stats' | 'goal' | 'next-up' | 'upcoming-releases';
 	type WidgetTheme = 'light' | 'dark';

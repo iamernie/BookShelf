@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getUserById } from '$lib/server/services/userService';
+import { getUserById } from '#lib/server/services/userService.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) {

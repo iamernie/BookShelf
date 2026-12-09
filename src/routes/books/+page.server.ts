@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getBooks, type BookSort, getStatuses, getGenres, getFormats, getNarrators, getTags, getAllAuthors, getAllSeries } from '$lib/server/services/bookService';
-import { getAbsLinkBaseUrl } from '$lib/server/services/absService';
-import { browseCookieName, pastEndRedirect, resolveBrowse } from '$lib/utils/browse';
+import { getBooks, type BookSort, getStatuses, getGenres, getFormats, getNarrators, getTags, getAllAuthors, getAllSeries } from '#lib/server/services/bookService.ts';
+import { getAbsLinkBaseUrl } from '#lib/server/services/absService.ts';
+import { browseCookieName, pastEndRedirect, resolveBrowse } from '#lib/utils/browse.ts';
 
 export const load: PageServerLoad = async ({ url, locals, cookies }) => {
 	// URL params win; the saved browse cookie fills in sort, order, limit and the view

@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getShelfById, updateShelf, deleteShelf, getShelfBookCount } from '$lib/server/services/magicShelfService';
+import { getShelfById, updateShelf, deleteShelf, getShelfBookCount } from '#lib/server/services/magicShelfService.ts';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	const id = parseInt(params.id);

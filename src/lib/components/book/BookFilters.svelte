@@ -55,7 +55,7 @@
 	}
 
 	function applyFilter(key: string, value: number | undefined) {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		if (value !== undefined) {
 			params.set(key, value.toString());
 		} else {
@@ -76,7 +76,7 @@
 	}
 
 	function toggleFilterMode() {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		const currentMode = params.get('filterMode') || 'and';
 		params.set('filterMode', currentMode === 'and' ? 'or' : 'and');
 		params.delete('page'); // Reset to page 1

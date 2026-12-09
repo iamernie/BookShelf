@@ -5,7 +5,7 @@
 
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
-import { formatDate as formatDisplayDate } from '$lib/utils/date';
+import { formatDate as formatDisplayDate } from '#lib/utils/date.ts';
 
 export interface ChangelogItem {
 	title: string;

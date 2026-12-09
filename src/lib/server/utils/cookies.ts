@@ -2,7 +2,7 @@
  * Cookie utilities for self-hosted deployments
  */
 
-import { env } from '$env/dynamic/private';
+const env = process.env as Record<string, string | undefined>;
 
 /**
  * Determine if secure cookies should be used based on ORIGIN environment variable.

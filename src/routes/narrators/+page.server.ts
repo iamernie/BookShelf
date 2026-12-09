@@ -1,9 +1,9 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getNarrators, type NarratorSort } from '$lib/server/services/narratorService';
-import { getTagById } from '$lib/server/services/tagService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { browseCookieName, pastEndRedirect, resolveBrowse } from '$lib/utils/browse';
+import { getNarrators, type NarratorSort } from '#lib/server/services/narratorService.ts';
+import { getTagById } from '#lib/server/services/tagService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { browseCookieName, pastEndRedirect, resolveBrowse } from '#lib/utils/browse.ts';
 
 export const load: PageServerLoad = async ({ url, locals, cookies }) => {
 	// URL params win; the saved browse cookie fills in sort, order, limit and the view

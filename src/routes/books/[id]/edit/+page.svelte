@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount, tick } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import {
 		ArrowLeft,
 		BookOpen,
@@ -26,16 +26,16 @@
 		Music,
 		Headphones
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import { toInputDate } from '$lib/utils/date';
-	import { pushLayer } from '$lib/utils/layers';
-	import { guardNavigation, sortedIds, trackDirty } from '$lib/utils/unsavedChanges';
-	import { saveBookEdits, splitBookBody } from '$lib/utils/bookSave';
-	import { applyMetadataResult, metadataApplyToast, type MetadataResult } from '$lib/utils/bookMetadataApply';
-	import { findByNameKey, nameMatchesSearch } from '$lib/utils/nameNormalization';
-	import MetadataSearchModal from '$lib/components/book/MetadataSearchModal.svelte';
-	import AbsLinkSection from '$lib/components/audiobook/AbsLinkSection.svelte';
-	import LucideIcon from '$lib/components/ui/LucideIcon.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import { toInputDate } from '#lib/utils/date.ts';
+	import { pushLayer } from '#lib/utils/layers.ts';
+	import { guardNavigation, sortedIds, trackDirty } from '#lib/utils/unsavedChanges.ts';
+	import { saveBookEdits, splitBookBody } from '#lib/utils/bookSave.ts';
+	import { applyMetadataResult, metadataApplyToast, type MetadataResult } from '#lib/utils/bookMetadataApply.ts';
+	import { findByNameKey, nameMatchesSearch } from '#lib/utils/nameNormalization.ts';
+	import MetadataSearchModal from '#lib/components/book/MetadataSearchModal.svelte';
+	import AbsLinkSection from '#lib/components/audiobook/AbsLinkSection.svelte';
+	import LucideIcon from '#lib/components/ui/LucideIcon.svelte';
 
 	let { data } = $props();
 	const book = data.book;

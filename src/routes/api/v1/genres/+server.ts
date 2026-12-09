@@ -5,9 +5,9 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateWidgetToken, isApiEnabled } from '$lib/server/services/widgetService';
-import { createGenre } from '$lib/server/services/genreService';
-import { db, genres, books } from '$lib/server/db';
+import { validateWidgetToken, isApiEnabled } from '#lib/server/services/widgetService.ts';
+import { createGenre } from '#lib/server/services/genreService.ts';
+import { db, genres, books } from '#lib/server/db/index.ts';
 import { sql, desc } from 'drizzle-orm';
 
 // Helper to validate token and check API enabled

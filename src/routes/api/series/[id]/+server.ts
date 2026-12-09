@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { canManageEntities } from '$lib/server/services/permissionService';
-import { getSeriesWithBooks, updateSeries, deleteSeries, checkSeriesRefId } from '$lib/server/services/seriesService';
+import { canManageEntities } from '#lib/server/services/permissionService.ts';
+import { getSeriesWithBooks, updateSeries, deleteSeries, checkSeriesRefId } from '#lib/server/services/seriesService.ts';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	const id = parseInt(params.id);

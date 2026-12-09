@@ -12,7 +12,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getAbsLinkBaseUrl } from '$lib/server/services/absService';
+import { getAbsLinkBaseUrl } from '#lib/server/services/absService.ts';
 import {
 	connectAbsKey,
 	disconnectAbs,
@@ -21,9 +21,9 @@ import {
 	getUnplacedCount,
 	setSyncListening,
 	toConnectionView
-} from '$lib/server/services/absConnectionService';
-import { checkAbsConnectLimit } from '$lib/server/services/absConnectLimiter';
-import { secretBoxRefusal } from '$lib/server/services/secretBox';
+} from '#lib/server/services/absConnectionService.ts';
+import { checkAbsConnectLimit } from '#lib/server/services/absConnectLimiter.ts';
+import { secretBoxRefusal } from '#lib/server/services/secretBox.ts';
 
 type User = NonNullable<App.Locals['user']>;
 

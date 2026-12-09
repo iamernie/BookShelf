@@ -4,9 +4,9 @@
  * Manages media sources (where books were purchased) and book-media source associations.
  */
 
-import { db } from '$lib/server/db';
-import { mediaSources, bookMediaSources } from '$lib/server/db/schema';
-import type { MediaSource, NewMediaSource, BookMediaSource, NewBookMediaSource } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { mediaSources, bookMediaSources } from '#lib/server/db/schema.ts';
+import type { MediaSource, NewMediaSource, BookMediaSource, NewBookMediaSource } from '#lib/server/db/schema.ts';
 import { eq, asc, and, or, isNull } from 'drizzle-orm';
 
 // ============================================

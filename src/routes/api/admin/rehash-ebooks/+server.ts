@@ -10,11 +10,11 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { books } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { books } from '#lib/server/db/schema.ts';
 import { and, isNull, isNotNull } from 'drizzle-orm';
-import { computeFileKoreaderMd5, getEbookPath } from '$lib/server/services/ebookService';
-import { setCurrentEbookHash } from '$lib/server/services/ebookHashService';
+import { computeFileKoreaderMd5, getEbookPath } from '#lib/server/services/ebookService.ts';
+import { setCurrentEbookHash } from '#lib/server/services/ebookHashService.ts';
 
 export const POST: RequestHandler = async ({ locals }) => {
 	// Admin only

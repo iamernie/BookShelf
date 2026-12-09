@@ -8,8 +8,8 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { metadataProviders, type MetadataProvider } from '$lib/server/services/metadataProviders';
-import { getMetadataProviderSettings } from '$lib/server/services/settingsService';
+import { metadataProviders, type MetadataProvider } from '#lib/server/services/metadataProviders/index.ts';
+import { getMetadataProviderSettings } from '#lib/server/services/settingsService.ts';
 
 // Configure providers from database settings
 async function configureProviders() {

@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { getAuthors, createAuthor } from '$lib/server/services/authorService';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { getAuthors, createAuthor } from '#lib/server/services/authorService.ts';
 
 export const GET: RequestHandler = async ({ url, locals }) => {
 	const page = parseInt(url.searchParams.get('page') || '1');

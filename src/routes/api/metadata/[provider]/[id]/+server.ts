@@ -6,7 +6,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { metadataProviders, type MetadataProvider } from '$lib/server/services/metadataProviders';
+import { metadataProviders, type MetadataProvider } from '#lib/server/services/metadataProviders/index.ts';
 
 const VALID_PROVIDERS: MetadataProvider[] = ['googlebooks', 'openlibrary', 'hardcover', 'comicvine', 'audible'];
 

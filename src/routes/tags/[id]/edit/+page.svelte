@@ -10,9 +10,9 @@
 		Library,
 		Palette
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import IconPicker from '$lib/components/ui/IconPicker.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import IconPicker from '#lib/components/ui/IconPicker.svelte';
 
 	let { data } = $props();
 	const tag = data.tag;

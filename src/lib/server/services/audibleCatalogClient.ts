@@ -10,7 +10,7 @@
  * the test harness points it at a local mock.
  */
 
-import { env } from '$env/dynamic/private';
+const env = process.env as Record<string, string | undefined>;
 import { USER_AGENT, type AudibleProduct } from './metadataProviders/audibleProvider';
 
 export type { AudibleProduct } from './metadataProviders/audibleProvider';

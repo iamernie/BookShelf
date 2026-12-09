@@ -6,8 +6,8 @@ import {
 	saveAISettings,
 	testAIConnection,
 	addRecommendationToLibrary
-} from '$lib/server/services/recommendationService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
+} from '#lib/server/services/recommendationService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
 
 // GET - Get AI recommendations
 export const GET: RequestHandler = async ({ locals, url }) => {

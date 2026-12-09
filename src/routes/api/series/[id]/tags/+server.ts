@@ -1,9 +1,9 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { canManageEntities } from '$lib/server/services/permissionService';
-import { db, seriesTags, tags } from '$lib/server/db';
+import { canManageEntities } from '#lib/server/services/permissionService.ts';
+import { db, seriesTags, tags } from '#lib/server/db/index.ts';
 import { eq, and } from 'drizzle-orm';
-import { canReachEntity } from '$lib/server/services/libraryShareService';
+import { canReachEntity } from '#lib/server/services/libraryShareService.ts';
 
 // GET /api/series/[id]/tags - Get all tags for a series
 export const GET: RequestHandler = async ({ params, locals }) => {

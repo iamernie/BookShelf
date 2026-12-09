@@ -1,8 +1,8 @@
-import { db, readingGoals, books, statuses, genres, formats, bookAuthors, authors } from '$lib/server/db';
+import { db, readingGoals, books, statuses, genres, formats, bookAuthors, authors } from '#lib/server/db/index.ts';
 import { eq, and, gte, lt, sql, or, count, countDistinct } from 'drizzle-orm';
 import { viewerBooks as vub } from './personalState';
-import type { ReadingGoal, NewReadingGoal } from '$lib/server/db/schema';
-import { currentYearInAppTz, todayInAppTz } from '$lib/server/utils/appTime';
+import type { ReadingGoal, NewReadingGoal } from '#lib/server/db/schema.ts';
+import { currentYearInAppTz, todayInAppTz } from '#lib/server/utils/appTime.ts';
 
 const STATUS_READ = 'READ';
 

@@ -3,15 +3,15 @@
 	import { page } from '$app/state';
 	import { untrack } from 'svelte';
 	import { Search, Plus, Mic, ChevronLeft, ChevronRight, X } from 'lucide-svelte';
-	import NarratorCard from '$lib/components/narrator/NarratorCard.svelte';
-	import NarratorRow from '$lib/components/narrator/NarratorRow.svelte';
-	import NarratorModal from '$lib/components/narrator/NarratorModal.svelte';
-	import ListHeader from '$lib/components/ui/ListHeader.svelte';
-	import SortSelect from '$lib/components/ui/SortSelect.svelte';
-	import ViewToggle from '$lib/components/ui/ViewToggle.svelte';
-	import PageSizeSelect from '$lib/components/ui/PageSizeSelect.svelte';
-	import { toasts } from '$lib/stores/toast';
-	import { BROWSE_SURFACES, applySort, nextSort, saveBrowsePrefs, type BrowseView, type SortOrder } from '$lib/utils/browse';
+	import NarratorCard from '#lib/components/narrator/NarratorCard.svelte';
+	import NarratorRow from '#lib/components/narrator/NarratorRow.svelte';
+	import NarratorModal from '#lib/components/narrator/NarratorModal.svelte';
+	import ListHeader from '#lib/components/ui/ListHeader.svelte';
+	import SortSelect from '#lib/components/ui/SortSelect.svelte';
+	import ViewToggle from '#lib/components/ui/ViewToggle.svelte';
+	import PageSizeSelect from '#lib/components/ui/PageSizeSelect.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import { BROWSE_SURFACES, applySort, nextSort, saveBrowsePrefs, type BrowseView, type SortOrder } from '#lib/utils/browse.ts';
 
 	let { data } = $props();
 
@@ -36,7 +36,7 @@
 	}
 
 	function handleSearch() {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		if (searchInput) {
 			params.set('search', searchInput);
 		} else {
@@ -47,21 +47,21 @@
 	}
 
 	function clearTag() {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		params.delete('tag');
 		params.delete('page');
 		navigate(params);
 	}
 
 	function goToPage(pageNum: number) {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		params.set('page', pageNum.toString());
 		navigate(params);
 	}
 
 	function applySortChoice(sort: string, order: SortOrder) {
 		saveBrowsePrefs('narrators', { sort, order });
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		applySort(params, sort, order);
 		navigate(params);
 	}
@@ -78,7 +78,7 @@
 
 	function setLimit(limit: number) {
 		saveBrowsePrefs('narrators', { limit });
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		params.set('limit', String(limit));
 		params.delete('page');
 		navigate(params);

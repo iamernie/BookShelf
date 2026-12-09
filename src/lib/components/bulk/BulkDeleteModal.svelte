@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { X, Trash2, AlertTriangle } from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	let {
 		bookIds,

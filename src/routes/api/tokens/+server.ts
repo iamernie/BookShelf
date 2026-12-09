@@ -4,7 +4,7 @@ import {
 	createToken,
 	listTokens,
 	revokeAllTokens
-} from '$lib/server/services/apiTokenService';
+} from '#lib/server/services/apiTokenService.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	if (!locals.user) {

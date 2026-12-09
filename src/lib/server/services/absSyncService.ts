@@ -22,8 +22,8 @@
  * neither link nor create, so the members' would-change counts miss items first seen that run.
  */
 
-import { env } from '$env/dynamic/private';
-import { db } from '$lib/server/db';
+const env = process.env as Record<string, string | undefined>;
+import { db } from '#lib/server/db/index.ts';
 import {
 	absSyncAttention,
 	absSyncRuns,
@@ -38,7 +38,7 @@ import {
 	users,
 	type AbsSyncAttention,
 	type AbsSyncRun
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { and, asc, count, desc, eq, inArray, isNotNull, isNull, lt, ne, notInArray, or, sql } from 'drizzle-orm';
 import {
 	ABS_PAGE_SIZE,

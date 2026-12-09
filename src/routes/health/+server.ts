@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import { sql } from 'drizzle-orm';
-import { APP_CONFIG } from '$lib/config/app';
+import { APP_CONFIG } from '#lib/config/app.ts';
 
 export const GET: RequestHandler = async () => {
 	try {

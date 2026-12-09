@@ -8,15 +8,15 @@
  * Rows are written by sync runs (absSyncService) and by deleteBook; resolved here.
  */
 
-import { db } from '$lib/server/db';
-import { absSyncAttention, books, type AbsSyncAttention } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { absSyncAttention, books, type AbsSyncAttention } from '#lib/server/db/schema.ts';
 import { and, desc, eq, ne, sql } from 'drizzle-orm';
 import { applyAbsTagParity, describeError, getAbsConfig, getAbsItemOrNull, isUsable } from './absService';
 import { createBookFromItem, getSyncReadiness, resolveAttention } from './absSyncService';
 import type { MatchCandidate } from './absMatch';
 import { notifyBookAdded } from './notificationService';
 import { createLogger } from './loggerService';
-import { env } from '$env/dynamic/private';
+const env = process.env as Record<string, string | undefined>;
 
 const log = createLogger('abs-sync');
 

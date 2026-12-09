@@ -1,6 +1,6 @@
-import { db, formats, books } from '$lib/server/db';
+import { db, formats, books } from '#lib/server/db/index.ts';
 import { eq, like, asc, desc, sql, and } from 'drizzle-orm';
-import type { Format } from '$lib/server/db/schema';
+import type { Format } from '#lib/server/db/schema.ts';
 import { reachableBookCond, type Viewer } from './libraryShareService';
 
 // Infer Format type from schema since it's not exported

@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getPendingApprovals, approveUser, rejectUser } from '$lib/server/services/authService';
+import { getPendingApprovals, approveUser, rejectUser } from '#lib/server/services/authService.ts';
 
 // GET - List pending approvals
 export const GET: RequestHandler = async ({ locals }) => {

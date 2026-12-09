@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { X, Tag, Plus, Minus } from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	interface TagItem {
 		id: number;

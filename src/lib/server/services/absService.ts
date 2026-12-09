@@ -16,12 +16,12 @@
  * immediately; every sync also self-heals drift (tag = absItemId IS NOT NULL).
  */
 
-import { db } from '$lib/server/db';
-import { books, authors, bookAuthors, bookTags, narrators, formats, statuses, tags } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { books, authors, bookAuthors, bookTags, narrators, formats, statuses, tags } from '#lib/server/db/schema.ts';
 import { and, asc, count, eq, inArray, isNotNull, isNull, notInArray, sql } from 'drizzle-orm';
 import { getSetting, getSettingAs } from './settingsService';
 import { createLogger } from './loggerService';
-import { dateInAppTz, startOfDayInAppTz } from '$lib/server/utils/appTime';
+import { dateInAppTz, startOfDayInAppTz } from '#lib/server/utils/appTime.ts';
 
 const log = createLogger('abs');
 

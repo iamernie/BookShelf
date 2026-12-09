@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { canManageEntities } from '$lib/server/services/permissionService';
-import { getNarratorTags, toggleNarratorTag } from '$lib/server/services/tagService';
-import { canReachEntity } from '$lib/server/services/libraryShareService';
+import { canManageEntities } from '#lib/server/services/permissionService.ts';
+import { getNarratorTags, toggleNarratorTag } from '#lib/server/services/tagService.ts';
+import { canReachEntity } from '#lib/server/services/libraryShareService.ts';
 
 // Get tags for a narrator
 export const GET: RequestHandler = async ({ params, locals }) => {

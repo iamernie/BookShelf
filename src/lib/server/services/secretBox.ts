@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { env } from '$env/dynamic/private';
+const env = process.env as Record<string, string | undefined>;
 
 /**
  * Reversible encryption for secrets BookShelf must send back out (2.36.0: members' Audiobookshelf

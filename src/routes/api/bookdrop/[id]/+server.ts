@@ -7,8 +7,8 @@ import {
 	deleteQueueItem,
 	retryQueueItem,
 	updateQueueItemMetadata
-} from '$lib/server/services/bookdropService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
+} from '#lib/server/services/bookdropService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
 
 // GET /api/bookdrop/[id] - Get single queue item
 export const GET: RequestHandler = async ({ params, locals }) => {

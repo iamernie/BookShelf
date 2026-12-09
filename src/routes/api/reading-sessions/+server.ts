@@ -7,14 +7,14 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import type { HeatmapSource } from '$lib/server/services/readingSessionService';
-import { currentYearInAppTz } from '$lib/server/utils/appTime';
+import type { HeatmapSource } from '#lib/server/services/readingSessionService.ts';
+import { currentYearInAppTz } from '#lib/server/utils/appTime.ts';
 import {
 	startSession,
 	getHeatmapDataForSource,
 	getRecentSessions,
 	getReadingStats
-} from '$lib/server/services/readingSessionService';
+} from '#lib/server/services/readingSessionService.ts';
 
 const HEATMAP_SOURCES: Array<HeatmapSource | 'auto'> = ['all', 'books', 'listening', 'auto'];
 

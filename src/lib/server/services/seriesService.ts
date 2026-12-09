@@ -1,12 +1,12 @@
-import { db, series, bookSeries, books, seriesStatuses, genres, statuses, bookAuthors, authors, bookTags, tags } from '$lib/server/db';
+import { db, series, bookSeries, books, seriesStatuses, genres, statuses, bookAuthors, authors, bookTags, tags } from '#lib/server/db/index.ts';
 import { eq, like, sql, desc, asc, and, isNotNull, ne, inArray, or, getTableColumns, type SQL } from 'drizzle-orm';
-import type { BookCardData } from '$lib/types';
-import type { Series, NewSeries } from '$lib/server/db/schema';
+import type { BookCardData } from '#lib/types/index.ts';
+import type { Series, NewSeries } from '#lib/server/db/schema.ts';
 import { getBooksCardData } from './bookService';
 import { getViewerSeriesStatuses } from './statusService';
 import { viewerBooks as vub } from './personalState';
 import { reachableBookCond, reachableEntityCond, canReachEntity, type Viewer } from './libraryShareService';
-import { duplicateNameKey } from '$lib/server/utils/nameNormalization';
+import { duplicateNameKey } from '#lib/server/utils/nameNormalization.ts';
 
 /**
  * Series lists, cards and detail pages are reach-scoped (2.31.0): a series shows when one of its

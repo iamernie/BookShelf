@@ -10,7 +10,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { rebindSiteConnection } from '$lib/server/services/absConnectionService';
+import { rebindSiteConnection } from '#lib/server/services/absConnectionService.ts';
 
 export const POST: RequestHandler = async ({ locals, params }) => {
 	if (!locals.user || locals.user.role !== 'admin') {

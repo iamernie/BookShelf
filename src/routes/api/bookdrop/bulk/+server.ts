@@ -6,8 +6,8 @@ import {
 	deleteQueueItem,
 	getQueueItem,
 	importAllPending
-} from '$lib/server/services/bookdropService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
+} from '#lib/server/services/bookdropService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
 
 // POST /api/bookdrop/bulk - Perform bulk actions
 export const POST: RequestHandler = async ({ request, locals }) => {

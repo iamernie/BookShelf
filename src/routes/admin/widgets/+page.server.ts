@@ -9,7 +9,7 @@ import {
 	regenerateWidgetToken,
 	listAllWidgetsForAdmin,
 	setWidgetDisabled
-} from '$lib/server/services/widgetService';
+} from '#lib/server/services/widgetService.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (locals.user?.role !== 'admin') {

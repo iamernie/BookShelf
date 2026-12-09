@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getSetting } from '$lib/server/services/settingsService';
-import { getEnabledProviders, getProviderBySlug } from '$lib/server/services/oidcService';
-import { resolveLoginPageAccess } from '$lib/server/services/localLoginService';
+import { getSetting } from '#lib/server/services/settingsService.ts';
+import { getEnabledProviders, getProviderBySlug } from '#lib/server/services/oidcService.ts';
+import { resolveLoginPageAccess } from '#lib/server/services/localLoginService.ts';
 
 // Fixed copy for the OIDC codes added in 2.33.0: these never reflect a ?message= value.
 // {provider} is the provider's name looked up from ?provider=<slug>, never text from the URL.

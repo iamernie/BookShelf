@@ -1,11 +1,11 @@
 <script lang="ts">
 	import '../app.css';
-	import Sidebar from '$lib/components/layout/Sidebar.svelte';
-	import TopNavbar from '$lib/components/layout/TopNavbar.svelte';
-	import UpdateBanner from '$lib/components/layout/UpdateBanner.svelte';
-	import Toast from '$lib/components/ui/Toast.svelte';
-	import WhatsNewModal from '$lib/components/WhatsNewModal.svelte';
-	import { toasts } from '$lib/stores/toast';
+	import Sidebar from '#lib/components/layout/Sidebar.svelte';
+	import TopNavbar from '#lib/components/layout/TopNavbar.svelte';
+	import UpdateBanner from '#lib/components/layout/UpdateBanner.svelte';
+	import Toast from '#lib/components/ui/Toast.svelte';
+	import WhatsNewModal from '#lib/components/WhatsNewModal.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
 	import { page } from '$app/state';
 
 	let { children, data } = $props();

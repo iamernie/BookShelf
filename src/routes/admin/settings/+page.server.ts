@@ -1,12 +1,12 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getAllSettings, getSetting, SECRET_SETTING_KEYS, SERVER_MANAGED_SETTING_KEYS, type SettingKey } from '$lib/server/services/settingsService';
-import { getAISettings } from '$lib/server/services/recommendationService';
-import { getEmailConfigStatus } from '$lib/server/services/emailService';
-import { getStatuses } from '$lib/server/services/statusService';
-import { getSyncOverview } from '$lib/server/services/absSyncService';
-import { getRefreshOverview } from '$lib/server/services/audibleSuggestService';
-import { db, users } from '$lib/server/db';
+import { getAllSettings, getSetting, SECRET_SETTING_KEYS, SERVER_MANAGED_SETTING_KEYS, type SettingKey } from '#lib/server/services/settingsService.ts';
+import { getAISettings } from '#lib/server/services/recommendationService.ts';
+import { getEmailConfigStatus } from '#lib/server/services/emailService.ts';
+import { getStatuses } from '#lib/server/services/statusService.ts';
+import { getSyncOverview } from '#lib/server/services/absSyncService.ts';
+import { getRefreshOverview } from '#lib/server/services/audibleSuggestService.ts';
+import { db, users } from '#lib/server/db/index.ts';
 import { asc, inArray } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ locals }) => {

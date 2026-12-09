@@ -7,7 +7,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { verifyBookLink } from '$lib/server/services/absAttentionService';
+import { verifyBookLink } from '#lib/server/services/absAttentionService.ts';
 
 export const POST: RequestHandler = async ({ locals, params }) => {
 	if (!locals.user || locals.user.role !== 'admin') {

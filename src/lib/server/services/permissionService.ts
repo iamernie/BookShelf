@@ -3,7 +3,7 @@
  * Handles role-based access control for the application.
  */
 
-import type { UserRole } from '$lib/server/db/schema';
+import type { UserRole } from '#lib/server/db/schema.ts';
 
 // Minimal user type that only requires what we need for permission checking
 interface UserWithRole {

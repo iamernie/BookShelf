@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { areWidgetsEnabled, listWidgets, MAX_WIDGETS_PER_USER } from '$lib/server/services/widgetService';
+import { areWidgetsEnabled, listWidgets, MAX_WIDGETS_PER_USER } from '#lib/server/services/widgetService.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) {

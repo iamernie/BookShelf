@@ -5,8 +5,8 @@
  * https://github.com/koreader/koreader-sync-server
  */
 
-import { db } from '$lib/server/db';
-import { koreaderUsers, koreaderProgress, books, userBooks } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { koreaderUsers, koreaderProgress, books, userBooks } from '#lib/server/db/schema.ts';
 import { eq, and, desc } from 'drizzle-orm';
 import { writeOwnPosition } from './personalState';
 import { createHash } from 'crypto';

@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { createWidget, listWidgets } from '$lib/server/services/widgetService';
-import { widgetUrls } from '$lib/server/widgets/urls';
+import { createWidget, listWidgets } from '#lib/server/services/widgetService.ts';
+import { widgetUrls } from '#lib/server/widgets/urls.ts';
 
 // List the caller's own widgets
 export const GET: RequestHandler = async ({ locals }) => {

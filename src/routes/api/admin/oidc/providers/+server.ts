@@ -8,7 +8,7 @@ import {
 	isSlugUnique,
 	normalizeProviderGroupFields,
 	PROVIDER_PRESETS
-} from '$lib/server/services/oidcService';
+} from '#lib/server/services/oidcService.ts';
 
 // GET /api/admin/oidc/providers - List all providers
 export const GET: RequestHandler = async ({ locals }) => {

@@ -9,9 +9,9 @@
 
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateToken } from '$lib/server/services/koboService';
-import { db } from '$lib/server/db';
-import { books } from '$lib/server/db/schema';
+import { validateToken } from '#lib/server/services/koboService.ts';
+import { db } from '#lib/server/db/index.ts';
+import { books } from '#lib/server/db/schema.ts';
 import { eq, and } from 'drizzle-orm';
 import { existsSync, readFileSync } from 'fs';
 import path from 'path';

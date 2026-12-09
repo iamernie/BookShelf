@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { BookOpen, Star, Edit3, Info, BookOpenCheck, MoreVertical, Headphones } from 'lucide-svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import LucideIcon from '$lib/components/ui/LucideIcon.svelte';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import LucideIcon from '#lib/components/ui/LucideIcon.svelte';
 	import QuickEditOverlay from './QuickEditOverlay.svelte';
 	import BookCardMenu from './BookCardMenu.svelte';
-	import type { BookCardData } from '$lib/types';
-	import { isPrerelease, formatReleaseTooltip } from '$lib/utils/date';
+	import type { BookCardData } from '#lib/types/index.ts';
+	import { isPrerelease, formatReleaseTooltip } from '#lib/utils/date.ts';
 
 	interface Status {
 		id: number;

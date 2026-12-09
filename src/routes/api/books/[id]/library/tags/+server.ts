@@ -10,7 +10,7 @@ import {
 	addUserBookTags,
 	removeUserBookTags,
 	setUserBookTags
-} from '$lib/server/services/userBookService';
+} from '#lib/server/services/userBookService.ts';
 
 /**
  * GET /api/books/[id]/library/tags

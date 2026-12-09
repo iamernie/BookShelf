@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { rotateWidgetKey } from '$lib/server/services/widgetService';
-import { widgetUrls } from '$lib/server/widgets/urls';
+import { rotateWidgetKey } from '#lib/server/services/widgetService.ts';
+import { widgetUrls } from '#lib/server/widgets/urls.ts';
 
 // Issue a new key for the caller's own widget; the old URL stops working
 export const POST: RequestHandler = async ({ params, locals, url }) => {

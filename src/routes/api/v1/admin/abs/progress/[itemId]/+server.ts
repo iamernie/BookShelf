@@ -9,7 +9,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getAbsProgressForUser } from '$lib/server/services/absConnectionService';
+import { getAbsProgressForUser } from '#lib/server/services/absConnectionService.ts';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	if (!locals.user || locals.user.role !== 'admin') {

@@ -8,9 +8,9 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getSeriesSuggestions } from '$lib/server/services/audibleSuggestService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { canReachEntity } from '$lib/server/services/libraryShareService';
+import { getSeriesSuggestions } from '#lib/server/services/audibleSuggestService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { canReachEntity } from '#lib/server/services/libraryShareService.ts';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	if (!locals.user) {

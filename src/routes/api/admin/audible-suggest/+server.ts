@@ -5,7 +5,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getRefreshOverview } from '$lib/server/services/audibleSuggestService';
+import { getRefreshOverview } from '#lib/server/services/audibleSuggestService.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	if (!locals.user || locals.user.role !== 'admin') {

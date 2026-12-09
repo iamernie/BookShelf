@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { APP_CONFIG } from '$lib/config/app';
+	import { browser } from '$app/env';
+	import { APP_CONFIG } from '#lib/config/app.ts';
 	import { X, ArrowUpCircle } from 'lucide-svelte';
 
 	interface UpdateInfo {

@@ -10,8 +10,8 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { connectAbsKey, disconnectAbs } from '$lib/server/services/absConnectionService';
-import { checkAbsConnectLimit } from '$lib/server/services/absConnectLimiter';
+import { connectAbsKey, disconnectAbs } from '#lib/server/services/absConnectionService.ts';
+import { checkAbsConnectLimit } from '#lib/server/services/absConnectLimiter.ts';
 
 function targetId(raw: string): number | null {
 	const id = Number(raw);

@@ -9,12 +9,12 @@ import {
 	saveEbookFile,
 	type ExtractedEbook,
 	type SaveContext
-} from '$lib/server/services/ebookMetadataService';
-import { rememberEbookHash } from '$lib/server/services/ebookHashService';
-import { writePersonal } from '$lib/server/services/personalState';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { db } from '$lib/server/db';
-import { books, authors, bookAuthors, formats, statuses, genres, series, bookSeries } from '$lib/server/db/schema';
+} from '#lib/server/services/ebookMetadataService.ts';
+import { rememberEbookHash } from '#lib/server/services/ebookHashService.ts';
+import { writePersonal } from '#lib/server/services/personalState.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { db } from '#lib/server/db/index.ts';
+import { books, authors, bookAuthors, formats, statuses, genres, series, bookSeries } from '#lib/server/db/schema.ts';
 import { eq, like } from 'drizzle-orm';
 
 // Store pending imports in memory (in production, use Redis or similar)

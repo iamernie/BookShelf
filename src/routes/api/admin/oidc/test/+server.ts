@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { testProviderConnection } from '$lib/server/services/oidcService';
+import { testProviderConnection } from '#lib/server/services/oidcService.ts';
 
 // POST /api/admin/oidc/test - Test OIDC provider connection
 export const POST: RequestHandler = async ({ request, locals }) => {

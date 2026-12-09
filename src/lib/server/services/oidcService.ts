@@ -1,8 +1,8 @@
-import { db, oidcProviders, userOidcLinks, users, sessions } from '$lib/server/db';
+import { db, oidcProviders, userOidcLinks, users, sessions } from '#lib/server/db/index.ts';
 import { eq, and, sql } from 'drizzle-orm';
 import * as client from 'openid-client';
 import crypto from 'crypto';
-import type { OidcProvider, UserOidcLink } from '$lib/server/db/schema';
+import type { OidcProvider, UserOidcLink } from '#lib/server/db/schema.ts';
 import { generateSessionId, hashPassword, verifyPassword, type AuthUser } from './authService';
 import { getSetting } from './settingsService';
 

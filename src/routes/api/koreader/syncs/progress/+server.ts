@@ -23,7 +23,7 @@ import {
 	validateKoreaderAuth,
 	saveProgress,
 	type KoreaderProgressData
-} from '$lib/server/services/koreaderService';
+} from '#lib/server/services/koreaderService.ts';
 
 export const PUT: RequestHandler = async ({ request }) => {
 	const username = request.headers.get('x-auth-user');

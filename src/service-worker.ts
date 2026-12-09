@@ -3,33 +3,35 @@
 /// <reference lib="esnext" />
 /// <reference lib="webworker" />
 
-import { build, files, version } from '$service-worker';
-
-const sw = self as unknown as ServiceWorkerGlobalScope;
+import { self } from '$app/service-worker';
+import { version } from '$app/env';
+import { immutable, assets } from '$app/manifest';
+import { resolve } from '$app/paths';
 
 // Create a unique cache name for this deployment
 const CACHE = `cache-${version}`;
 
-// Assets to cache immediately on install
+// Assets to cache immediately on install; manifest paths are relative to the
+// base path, so resolve them to absolute pathnames for cache matching
 const ASSETS = [
-	...build, // the app itself (JS/CSS bundles)
-	...files  // static files (icons, fonts, etc.)
+	...immutable.map((asset) => resolve(asset.path)), // the app itself (JS/CSS bundles)
+	...assets.map((asset) => resolve(asset.path))  // static files (icons, fonts, etc.)
 ];
 
 // Install event - cache all static assets
-sw.addEventListener('install', (event) => {
+self.addEventListener('install', (event) => {
 	event.waitUntil(
 		caches.open(CACHE).then((cache) => {
 			return cache.addAll(ASSETS);
 		}).then(() => {
 			// Activate immediately
-			return sw.skipWaiting();
+			return self.skipWaiting();
 		})
 	);
 });
 
 // Activate event - clean up old caches
-sw.addEventListener('activate', (event) => {
+self.addEventListener('activate', (event) => {
 	event.waitUntil(
 		caches.keys().then((keys) => {
 			return Promise.all(
@@ -39,13 +41,13 @@ sw.addEventListener('activate', (event) => {
 			);
 		}).then(() => {
 			// Take control of all pages immediately
-			return sw.clients.claim();
+			return self.clients.claim();
 		})
 	);
 });
 
 // Fetch event - serve from cache, fall back to network
-sw.addEventListener('fetch', (event) => {
+self.addEventListener('fetch', (event) => {
 	const url = new URL(event.request.url);
 
 	// Skip non-GET requests

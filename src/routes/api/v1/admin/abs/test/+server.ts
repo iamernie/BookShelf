@@ -8,7 +8,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { testAbsConnection } from '$lib/server/services/absService';
+import { testAbsConnection } from '#lib/server/services/absService.ts';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user || locals.user.role !== 'admin') {

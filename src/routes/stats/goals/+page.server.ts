@@ -1,7 +1,7 @@
 import type { PageServerLoad, Actions } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
-import { currentYearInAppTz } from '$lib/server/utils/appTime';
-import { isAdmin } from '$lib/server/services/permissionService';
+import { currentYearInAppTz } from '#lib/server/utils/appTime.ts';
+import { isAdmin } from '#lib/server/services/permissionService.ts';
 import {
 	getActiveGoal,
 	getAllGoals,
@@ -14,7 +14,7 @@ import {
 	CHALLENGE_TYPES,
 	GOAL_ICONS,
 	type ChallengeType
-} from '$lib/server/services/goalsService';
+} from '#lib/server/services/goalsService.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) {

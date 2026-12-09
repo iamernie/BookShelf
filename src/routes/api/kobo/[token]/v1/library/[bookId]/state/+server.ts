@@ -9,12 +9,12 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateToken } from '$lib/server/services/koboService';
+import { validateToken } from '#lib/server/services/koboService.ts';
 import {
 	getReadingState,
 	saveReadingState,
 	type KoboReadingStateUpdate
-} from '$lib/server/services/koboReadingStateService';
+} from '#lib/server/services/koboReadingStateService.ts';
 
 export const GET: RequestHandler = async ({ params, request }) => {
 	const { token, bookId } = params;

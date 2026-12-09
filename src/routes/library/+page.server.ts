@@ -1,11 +1,11 @@
 import type { PageServerLoad } from './$types';
-import { db, books, authors, bookAuthors, bookSeries, series, genres, statuses, userBooks } from '$lib/server/db';
+import { db, books, authors, bookAuthors, bookSeries, series, genres, statuses, userBooks } from '#lib/server/db/index.ts';
 import { eq, sql, and, desc, asc, or, like } from 'drizzle-orm';
-import { getLibraryOverview } from '$lib/server/services/statsService';
-import { createLogger } from '$lib/server/services/loggerService';
-import { getSettingAs } from '$lib/server/services/settingsService';
-import { personalCols } from '$lib/server/services/personalState';
-import { reachableBookCond, sharedByForViewer } from '$lib/server/services/libraryShareService';
+import { getLibraryOverview } from '#lib/server/services/statsService.ts';
+import { createLogger } from '#lib/server/services/loggerService.ts';
+import { getSettingAs } from '#lib/server/services/settingsService.ts';
+import { personalCols } from '#lib/server/services/personalState.ts';
+import { reachableBookCond, sharedByForViewer } from '#lib/server/services/libraryShareService.ts';
 
 const log = createLogger('library-page');
 

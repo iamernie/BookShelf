@@ -7,7 +7,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { searchAbsItems } from '$lib/server/services/absService';
+import { searchAbsItems } from '#lib/server/services/absService.ts';
 
 export const GET: RequestHandler = async ({ url, locals }) => {
 	if (!locals.user || locals.user.role !== 'admin') {

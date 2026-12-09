@@ -1,4 +1,4 @@
-import { db, users, sessions } from '$lib/server/db';
+import { db, users, sessions } from '#lib/server/db/index.ts';
 import { eq, and, gt, lt } from 'drizzle-orm';
 import bcrypt from 'bcrypt';
 import crypto from 'crypto';

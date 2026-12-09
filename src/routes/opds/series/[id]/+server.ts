@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { getOPDSConfig, generateSeriesBooksFeed } from '$lib/server/services/opdsService';
+import { getOPDSConfig, generateSeriesBooksFeed } from '#lib/server/services/opdsService.ts';
 
 const OPDS_MIME = 'application/atom+xml;profile=opds-catalog;kind=acquisition';
 

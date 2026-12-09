@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { toggleBookTag, toggleSeriesTag, toggleAuthorTag } from '$lib/server/services/tagService';
-import { canManageEntities } from '$lib/server/services/permissionService';
-import { canEditBookCatalog, getBookAuthority } from '$lib/server/services/libraryShareService';
+import { toggleBookTag, toggleSeriesTag, toggleAuthorTag } from '#lib/server/services/tagService.ts';
+import { canManageEntities } from '#lib/server/services/permissionService.ts';
+import { canEditBookCatalog, getBookAuthority } from '#lib/server/services/libraryShareService.ts';
 
 // Toggle a tag on a book, series, or author. The target is in the body, so the gate follows the
 // parse: a book's tags are its catalog (canEditBookCatalog), series and author tags are entity edits

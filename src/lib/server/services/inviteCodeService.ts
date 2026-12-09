@@ -3,7 +3,7 @@
  * Manages invite codes for user registration
  */
 
-import { db, inviteCodes, users } from '$lib/server/db';
+import { db, inviteCodes, users } from '#lib/server/db/index.ts';
 import { eq, and, gt, sql } from 'drizzle-orm';
 import crypto from 'crypto';
 

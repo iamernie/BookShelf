@@ -6,7 +6,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getUserById, updateUser } from '$lib/server/services/userService';
+import { getUserById, updateUser } from '#lib/server/services/userService.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	if (!locals.user) {

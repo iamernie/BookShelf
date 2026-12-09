@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { getStatuses, getFormats, getGenres, getAllAuthors, getAllSeries } from '$lib/server/services/bookService';
+import { getStatuses, getFormats, getGenres, getAllAuthors, getAllSeries } from '#lib/server/services/bookService.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const [statuses, formats, genres, authors, series] = await Promise.all([

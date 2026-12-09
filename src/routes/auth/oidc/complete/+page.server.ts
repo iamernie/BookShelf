@@ -1,7 +1,7 @@
 import type { PageServerLoad, Actions } from './$types';
 import { redirect, fail } from '@sveltejs/kit';
-import { getUserByEmail, hashPassword } from '$lib/server/services/authService';
-import { getSetting } from '$lib/server/services/settingsService';
+import { getUserByEmail, hashPassword } from '#lib/server/services/authService.ts';
+import { getSetting } from '#lib/server/services/settingsService.ts';
 import {
 	getProviderById,
 	linkAccount,
@@ -9,11 +9,11 @@ import {
 	checkLinkPassword,
 	oidcLoginBlock,
 	safeReturnUrl
-} from '$lib/server/services/oidcService';
-import { loginLimiter } from '$lib/server/middleware/rateLimiter';
-import { db, users } from '$lib/server/db';
-import { getSessionCookieOptions } from '$lib/server/utils/cookies';
-import { readPendingCookie } from '$lib/server/services/oidcPendingCookie';
+} from '#lib/server/services/oidcService.ts';
+import { loginLimiter } from '#lib/server/middleware/rateLimiter.ts';
+import { db, users } from '#lib/server/db/index.ts';
+import { getSessionCookieOptions } from '#lib/server/utils/cookies.ts';
+import { readPendingCookie } from '#lib/server/services/oidcPendingCookie.ts';
 
 interface OidcPendingData {
 	providerId: number;

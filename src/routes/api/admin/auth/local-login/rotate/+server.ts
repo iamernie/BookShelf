@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { rotateBypassSecret, getBypassUrl } from '$lib/server/services/localLoginService';
+import { rotateBypassSecret, getBypassUrl } from '#lib/server/services/localLoginService.ts';
 
 // POST /api/admin/auth/local-login/rotate - replace the emergency sign-in secret (admin only).
 // The old URL and every open emergency window stop working at once. Returns the new URL, never cached.

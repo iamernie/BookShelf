@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { canManageEntities, hasPermission, Permission } from '$lib/server/services/permissionService';
+import { canManageEntities, hasPermission, Permission } from '#lib/server/services/permissionService.ts';
 
 // The list itself loads client-side; the flags gate Add and where a card leads
 export const load: PageServerLoad = async ({ locals }) => ({

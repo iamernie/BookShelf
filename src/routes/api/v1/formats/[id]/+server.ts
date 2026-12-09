@@ -5,9 +5,9 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateWidgetToken, isApiEnabled } from '$lib/server/services/widgetService';
-import { getFormatById, updateFormat, deleteFormat } from '$lib/server/services/formatService';
-import { getDefaultOwnerId } from '$lib/server/services/statusService';
+import { validateWidgetToken, isApiEnabled } from '#lib/server/services/widgetService.ts';
+import { getFormatById, updateFormat, deleteFormat } from '#lib/server/services/formatService.ts';
+import { getDefaultOwnerId } from '#lib/server/services/statusService.ts';
 
 // Helper to validate token and check API enabled
 async function validateRequest(token: string | null): Promise<{ valid: boolean; error?: string; status?: number }> {

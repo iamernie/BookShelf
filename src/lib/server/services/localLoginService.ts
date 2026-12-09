@@ -1,12 +1,12 @@
 import crypto from 'crypto';
 import { redirect, type Cookies } from '@sveltejs/kit';
 import { and, eq, ne, sql } from 'drizzle-orm';
-import { env } from '$env/dynamic/private';
-import { db, settings, oidcProviders, userOidcLinks, users } from '$lib/server/db';
+const env = process.env as Record<string, string | undefined>;
+import { db, settings, oidcProviders, userOidcLinks, users } from '#lib/server/db/index.ts';
 import { DEFAULT_SETTINGS, getSetting } from './settingsService';
 import { createLogger } from './loggerService';
-import { getClientIP, loginLimiter } from '$lib/server/middleware/rateLimiter';
-import { shouldUseSecureCookies } from '$lib/server/utils/cookies';
+import { getClientIP, loginLimiter } from '#lib/server/middleware/rateLimiter.ts';
+import { shouldUseSecureCookies } from '#lib/server/utils/cookies.ts';
 
 /**
  * Turning off password sign-in (2.34.0, card #120), with an emergency bypass URL.

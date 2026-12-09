@@ -23,15 +23,15 @@
 		Eye,
 		Pencil
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import AuthorModal from '$lib/components/author/AuthorModal.svelte';
-	import GenreModal from '$lib/components/genre/GenreModal.svelte';
-	import TagModal from '$lib/components/tag/TagModal.svelte';
-	import SeriesModal from '$lib/components/series/SeriesModal.svelte';
-	import NarratorModal from '$lib/components/narrator/NarratorModal.svelte';
-	import FormatModal from '$lib/components/format/FormatModal.svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import BulkEditModal from '$lib/components/bulk/BulkEditModal.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import AuthorModal from '#lib/components/author/AuthorModal.svelte';
+	import GenreModal from '#lib/components/genre/GenreModal.svelte';
+	import TagModal from '#lib/components/tag/TagModal.svelte';
+	import SeriesModal from '#lib/components/series/SeriesModal.svelte';
+	import NarratorModal from '#lib/components/narrator/NarratorModal.svelte';
+	import FormatModal from '#lib/components/format/FormatModal.svelte';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import BulkEditModal from '#lib/components/bulk/BulkEditModal.svelte';
 
 	// Generic catalog item type
 	interface CatalogItem {
@@ -139,7 +139,7 @@
 	}
 
 	function goToPage(pageNum: number) {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		params.set('page', pageNum.toString());
 		goto(`/catalog?${params.toString()}`);
 	}

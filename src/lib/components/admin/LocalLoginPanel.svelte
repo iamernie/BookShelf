@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
 	import { KeyRound, AlertTriangle, Eye, EyeOff, Copy, RefreshCw, Loader2 } from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
+	import { toasts } from '#lib/stores/toast.ts';
 	import ConfirmDialog from './ConfirmDialog.svelte';
 
 	// Password sign-in switch and the emergency sign-in URL. The load sends state only: the URL is

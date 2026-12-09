@@ -9,7 +9,7 @@ import {
 	SECRET_SETTING_KEYS,
 	SERVER_MANAGED_SETTING_KEYS,
 	type SettingKey
-} from '$lib/server/services/settingsService';
+} from '#lib/server/services/settingsService.ts';
 
 // GET: Get all settings or by category (admin only)
 export const GET: RequestHandler = async ({ url, locals }) => {

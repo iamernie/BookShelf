@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import { guardedClose, trackDirty } from '$lib/utils/unsavedChanges';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import { guardedClose, trackDirty } from '#lib/utils/unsavedChanges.ts';
 	import { goto } from '$app/navigation';
 	import {
 		User,
@@ -20,9 +20,9 @@
 		Loader2,
 		Library
 	} from 'lucide-svelte';
-	import type { Author } from '$lib/server/db/schema';
-	import { toasts } from '$lib/stores/toast';
-	import { formatDate, toInputDate } from '$lib/utils/date';
+	import type { Author } from '#lib/server/db/schema.ts';
+	import { toasts } from '#lib/stores/toast.ts';
+	import { formatDate, toInputDate } from '#lib/utils/date.ts';
 
 	interface WikiSearchResult {
 		title: string;

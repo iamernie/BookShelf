@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateResetToken, resetPassword } from '$lib/server/services/authService';
-import { createLogger } from '$lib/server/services/loggerService';
+import { validateResetToken, resetPassword } from '#lib/server/services/authService.ts';
+import { createLogger } from '#lib/server/services/loggerService.ts';
 
 const log = createLogger('reset-password');
 

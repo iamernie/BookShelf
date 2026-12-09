@@ -4,7 +4,7 @@
  * This separates personal reading data from shared book metadata.
  */
 
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	userBooks,
 	userBookTags,
@@ -15,7 +15,7 @@ import {
 	type NewUserBook,
 	type UserBook,
 	type LibraryType
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { eq, and, inArray, sql, desc, asc } from 'drizzle-orm';
 import { createLogger } from './loggerService';
 

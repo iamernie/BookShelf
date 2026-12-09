@@ -3,9 +3,9 @@
  * Manages user-specific settings and preferences
  */
 
-import { db, userPreferences } from '$lib/server/db';
+import { db, userPreferences } from '#lib/server/db/index.ts';
 import { eq } from 'drizzle-orm';
-import type { UserPreference, NewUserPreference } from '$lib/server/db/schema';
+import type { UserPreference, NewUserPreference } from '#lib/server/db/schema.ts';
 
 // ============================================
 // Dashboard Configuration Types

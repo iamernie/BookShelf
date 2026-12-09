@@ -1,4 +1,4 @@
-import { db, ignoredDuplicates } from '$lib/server/db';
+import { db, ignoredDuplicates } from '#lib/server/db/index.ts';
 import { eq, and, or } from 'drizzle-orm';
 
 export type EntityType = 'author' | 'series' | 'book' | 'narrator';

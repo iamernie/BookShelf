@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import { guardedClose, trackDirty } from '$lib/utils/unsavedChanges';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import { guardedClose, trackDirty } from '#lib/utils/unsavedChanges.ts';
 	import { Library, BookOpen, Edit2, Trash2, Star, TrendingUp, AlertTriangle } from 'lucide-svelte';
-	import type { Series } from '$lib/server/db/schema';
-	import type { SeriesStats } from '$lib/server/services/seriesService';
+	import type { Series } from '#lib/server/db/schema.ts';
+	import type { SeriesStats } from '#lib/server/services/seriesService.ts';
 
 	let {
 		series,

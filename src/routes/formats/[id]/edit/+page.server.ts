@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { canManageEntities } from '$lib/server/services/permissionService';
-import { getFormatById, getBooksInFormat, getFormats } from '$lib/server/services/formatService';
+import { canManageEntities } from '#lib/server/services/permissionService.ts';
+import { getFormatById, getBooksInFormat, getFormats } from '#lib/server/services/formatService.ts';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	if (!canManageEntities(locals.user ?? null)) {

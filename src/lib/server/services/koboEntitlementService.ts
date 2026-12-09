@@ -5,10 +5,10 @@
  * Follows the Kobo API format for book representation.
  */
 
-import { db } from '$lib/server/db';
-import { books, authors, bookAuthors, series, bookSeries, genres } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { books, authors, bookAuthors, series, bookSeries, genres } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
-import { todayInAppTz } from '$lib/server/utils/appTime';
+import { todayInAppTz } from '#lib/server/utils/appTime.ts';
 import { getOrCreateSyncState } from './koboService';
 import { ebookExists, getEbookPath } from './ebookService';
 import { statSync } from 'fs';

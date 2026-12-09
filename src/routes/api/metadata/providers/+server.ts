@@ -7,7 +7,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { metadataProviders } from '$lib/server/services/metadataProviders';
+import { metadataProviders } from '#lib/server/services/metadataProviders/index.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	if (!locals.user) {

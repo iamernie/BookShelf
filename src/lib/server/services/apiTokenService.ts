@@ -1,4 +1,4 @@
-import { db, apiTokens, users } from '$lib/server/db';
+import { db, apiTokens, users } from '#lib/server/db/index.ts';
 import { eq, and, isNull } from 'drizzle-orm';
 import crypto from 'crypto';
 import type { AuthUser } from './authService';

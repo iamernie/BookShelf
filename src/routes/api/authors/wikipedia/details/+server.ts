@@ -3,7 +3,7 @@ import type { RequestHandler } from './$types';
 import {
 	getAuthorDataBySource,
 	type WikiSource
-} from '$lib/server/services/wikipediaService';
+} from '#lib/server/services/wikipediaService.ts';
 
 /**
  * GET /api/authors/wikipedia/details

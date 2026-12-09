@@ -3,7 +3,7 @@
  * System health checks, database diagnostics, and repair tools
  */
 
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	books,
 	authors,
@@ -21,7 +21,7 @@ import {
 	userBooks,
 	mediaSources,
 	bookMediaSources
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { count, eq, isNull, sql, notInArray, inArray, ne, and } from 'drizzle-orm';
 import * as fs from 'fs';
 import * as path from 'path';

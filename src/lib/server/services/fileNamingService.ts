@@ -3,8 +3,8 @@
  * Generates file paths from book metadata using configurable patterns
  */
 
-import { db } from '$lib/server/db';
-import { books, bookAuthors, authors, bookSeries, series, genres } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { books, bookAuthors, authors, bookSeries, series, genres } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 import { getStoragePaths, resolvePathPattern, type PathPatternContext } from './settingsService';
 import * as fs from 'fs/promises';

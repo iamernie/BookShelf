@@ -1,4 +1,4 @@
-import { db, books, authors, series, narrators, bookAuthors, bookSeries, statuses, genres, formats, tags, bookTags, userBooks } from '$lib/server/db';
+import { db, books, authors, series, narrators, bookAuthors, bookSeries, statuses, genres, formats, tags, bookTags, userBooks } from '#lib/server/db/index.ts';
 import { like, eq, sql, asc, desc, and, or, gte, lte, ne, isNull, isNotNull, inArray } from 'drizzle-orm';
 import { personalCols, overlayPersonal, viewerBooks as vub } from './personalState';
 import { reachableBookCond, reachableEntityCond, type Viewer } from './libraryShareService';

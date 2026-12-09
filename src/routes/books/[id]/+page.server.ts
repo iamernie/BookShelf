@@ -1,16 +1,16 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { canReachBook, canViewBook, canEditBookCatalog, holdsBook, sharedByForViewer, hideOwnerFrom } from '$lib/server/services/libraryShareService';
-import { getBookById } from '$lib/server/services/bookService';
-import { canManagePublicLibrary, hasPermission, isAdmin as isAdminUser, Permission } from '$lib/server/services/permissionService';
-import { getSimilarBooks } from '$lib/server/services/recommendationService';
-import { getAllTags } from '$lib/server/services/tagService';
-import { getAllStatuses } from '$lib/server/services/statusService';
-import { getAllMediaSources, getBookMediaSources } from '$lib/server/services/mediaSourceService';
-import { ebookExists } from '$lib/server/services/ebookService';
-import { getAbsLinkBaseUrl } from '$lib/server/services/absService';
-import { getSeriesBookNotes } from '$lib/server/services/seriesService';
-import { getEntityNotesMap } from '$lib/server/services/entityNotesService';
+import { canReachBook, canViewBook, canEditBookCatalog, holdsBook, sharedByForViewer, hideOwnerFrom } from '#lib/server/services/libraryShareService.ts';
+import { getBookById } from '#lib/server/services/bookService.ts';
+import { canManagePublicLibrary, hasPermission, isAdmin as isAdminUser, Permission } from '#lib/server/services/permissionService.ts';
+import { getSimilarBooks } from '#lib/server/services/recommendationService.ts';
+import { getAllTags } from '#lib/server/services/tagService.ts';
+import { getAllStatuses } from '#lib/server/services/statusService.ts';
+import { getAllMediaSources, getBookMediaSources } from '#lib/server/services/mediaSourceService.ts';
+import { ebookExists } from '#lib/server/services/ebookService.ts';
+import { getAbsLinkBaseUrl } from '#lib/server/services/absService.ts';
+import { getSeriesBookNotes } from '#lib/server/services/seriesService.ts';
+import { getEntityNotesMap } from '#lib/server/services/entityNotesService.ts';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const id = parseInt(params.id);

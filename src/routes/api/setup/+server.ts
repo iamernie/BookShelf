@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { checkSetupNeeded, completeSetup } from '$lib/server/services/setupService';
+import { checkSetupNeeded, completeSetup } from '#lib/server/services/setupService.ts';
 
 export const POST: RequestHandler = async ({ request }) => {
 	// First check if setup is still needed

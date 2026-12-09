@@ -3,7 +3,7 @@
  * Parses Audible listening history HTML exports
  */
 
-import { todayInAppTz } from '$lib/server/utils/appTime';
+import { todayInAppTz } from '#lib/server/utils/appTime.ts';
 
 export interface AudibleBook {
 	title: string;

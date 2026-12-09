@@ -1,6 +1,6 @@
-import { db, userSeriesNotes, userAuthorNotes, userNarratorNotes } from '$lib/server/db';
+import { db, userSeriesNotes, userAuthorNotes, userNarratorNotes } from '#lib/server/db/index.ts';
 import { and, eq, inArray } from 'drizzle-orm';
-import type { EntityKind } from '$lib/server/services/libraryShareService';
+import type { EntityKind } from '#lib/server/services/libraryShareService.ts';
 
 /**
  * Per-user notes on a series, author or narrator (2.31.0). Each user writes and sees only their

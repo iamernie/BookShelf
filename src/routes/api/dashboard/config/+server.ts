@@ -17,7 +17,7 @@ import {
 	type DashboardConfig,
 	type DashboardSectionId,
 	type FilterConfig
-} from '$lib/server/services/userPreferencesService';
+} from '#lib/server/services/userPreferencesService.ts';
 
 /**
  * GET /api/dashboard/config

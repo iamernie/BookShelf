@@ -5,10 +5,10 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { books, bookAuthors, authors } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { books, bookAuthors, authors } from '#lib/server/db/schema.ts';
 import { eq, sql, or, like } from 'drizzle-orm';
-import { calculateSimilarity, normalizeString, normalizeAuthorName } from '$lib/server/services/importService';
+import { calculateSimilarity, normalizeString, normalizeAuthorName } from '#lib/server/services/importService.ts';
 
 interface DuplicateMatch {
 	id: number;

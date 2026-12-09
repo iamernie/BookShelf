@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Bookmark, Edit, Trash2, Library } from 'lucide-svelte';
 
-	import type { FilterConfig } from '$lib/server/services/magicShelfService';
+	import type { FilterConfig } from '#lib/server/services/magicShelfService.ts';
 
 	interface Shelf {
 		id: number;

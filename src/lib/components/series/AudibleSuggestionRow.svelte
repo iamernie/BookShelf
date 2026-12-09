@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { Plus, Check, ExternalLink, Loader2 } from 'lucide-svelte';
 	import { invalidateAll } from '$app/navigation';
-	import type { AudibleSuggestion } from '$lib/types';
-	import { isPrerelease, formatReleaseTooltip } from '$lib/utils/date';
-	import { toasts } from '$lib/stores/toast';
+	import type { AudibleSuggestion } from '#lib/types/index.ts';
+	import { isPrerelease, formatReleaseTooltip } from '#lib/utils/date.ts';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	let {
 		suggestion,

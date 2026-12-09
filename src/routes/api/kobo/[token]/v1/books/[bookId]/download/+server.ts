@@ -8,13 +8,13 @@
 
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateToken } from '$lib/server/services/koboService';
-import { db } from '$lib/server/db';
-import { books, users } from '$lib/server/db/schema';
+import { validateToken } from '#lib/server/services/koboService.ts';
+import { db } from '#lib/server/db/index.ts';
+import { books, users } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
-import { getEbookStream, getContentType, ebookExists, getEbookPath } from '$lib/server/services/ebookService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { holdsBook } from '$lib/server/services/libraryShareService';
+import { getEbookStream, getContentType, ebookExists, getEbookPath } from '#lib/server/services/ebookService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { holdsBook } from '#lib/server/services/libraryShareService.ts';
 import { statSync } from 'fs';
 import path from 'path';
 

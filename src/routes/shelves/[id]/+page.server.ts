@@ -1,10 +1,10 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { getShelfById, getShelfBooks } from '$lib/server/services/magicShelfService';
-import { getBooksCardData } from '$lib/server/services/bookService';
-import { db, statuses, genres, formats, authors, series, tags, narrators } from '$lib/server/db';
+import { getShelfById, getShelfBooks } from '#lib/server/services/magicShelfService.ts';
+import { getBooksCardData } from '#lib/server/services/bookService.ts';
+import { db, statuses, genres, formats, authors, series, tags, narrators } from '#lib/server/db/index.ts';
 import { asc, sql } from 'drizzle-orm';
-import { reachableEntityCond } from '$lib/server/services/libraryShareService';
+import { reachableEntityCond } from '#lib/server/services/libraryShareService.ts';
 
 export const load: PageServerLoad = async ({ params, url, locals }) => {
 	const id = parseInt(params.id);

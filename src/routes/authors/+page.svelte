@@ -2,17 +2,17 @@
 	import { goto, invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import { untrack } from 'svelte';
-	import AuthorCard from '$lib/components/author/AuthorCard.svelte';
-	import AuthorRow from '$lib/components/author/AuthorRow.svelte';
-	import ListHeader from '$lib/components/ui/ListHeader.svelte';
-	import SortSelect from '$lib/components/ui/SortSelect.svelte';
-	import ViewToggle from '$lib/components/ui/ViewToggle.svelte';
-	import PageSizeSelect from '$lib/components/ui/PageSizeSelect.svelte';
-	import AuthorModal from '$lib/components/author/AuthorModal.svelte';
+	import AuthorCard from '#lib/components/author/AuthorCard.svelte';
+	import AuthorRow from '#lib/components/author/AuthorRow.svelte';
+	import ListHeader from '#lib/components/ui/ListHeader.svelte';
+	import SortSelect from '#lib/components/ui/SortSelect.svelte';
+	import ViewToggle from '#lib/components/ui/ViewToggle.svelte';
+	import PageSizeSelect from '#lib/components/ui/PageSizeSelect.svelte';
+	import AuthorModal from '#lib/components/author/AuthorModal.svelte';
 	import { Search, Plus, ChevronLeft, ChevronRight, Download, Users } from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import type { Author } from '$lib/server/db/schema';
-	import { BROWSE_SURFACES, applySort, nextSort, saveBrowsePrefs, type BrowseView, type SortOrder } from '$lib/utils/browse';
+	import { toasts } from '#lib/stores/toast.ts';
+	import type { Author } from '#lib/server/db/schema.ts';
+	import { BROWSE_SURFACES, applySort, nextSort, saveBrowsePrefs, type BrowseView, type SortOrder } from '#lib/utils/browse.ts';
 
 	interface AuthorWithStats {
 		id: number;
@@ -36,7 +36,7 @@
 	let totalPages = $derived(Math.ceil(data.total / data.limit));
 
 	function handleSearch() {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		if (searchInput) {
 			params.set('search', searchInput);
 		} else {
@@ -47,14 +47,14 @@
 	}
 
 	function goToPage(pageNum: number) {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		params.set('page', pageNum.toString());
 		goto(`/authors?${params.toString()}`);
 	}
 
 	function applySortChoice(sort: string, order: SortOrder) {
 		saveBrowsePrefs('authors', { sort, order });
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		applySort(params, sort, order);
 		goto(`/authors?${params.toString()}`);
 	}
@@ -71,7 +71,7 @@
 
 	function setLimit(limit: number) {
 		saveBrowsePrefs('authors', { limit });
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		params.set('limit', String(limit));
 		params.delete('page');
 		goto(`/authors?${params.toString()}`);

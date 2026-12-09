@@ -6,8 +6,8 @@
  * device holding an older copy of a replaced file still links to the same book.
  */
 
-import { db } from '$lib/server/db';
-import { bookEbookHashes, books, koreaderProgress } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { bookEbookHashes, books, koreaderProgress } from '#lib/server/db/schema.ts';
 import { and, eq, inArray } from 'drizzle-orm';
 import { holdsBook } from './libraryShareService';
 

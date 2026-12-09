@@ -6,13 +6,13 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { books, userBooks } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { books, userBooks } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
-import { canManagePublicLibrary } from '$lib/server/services/permissionService';
-import { canModifyBook } from '$lib/server/services/libraryShareService';
-import { deleteEbook } from '$lib/server/services/ebookService';
-import { clearEbookHashes } from '$lib/server/services/ebookHashService';
+import { canManagePublicLibrary } from '#lib/server/services/permissionService.ts';
+import { canModifyBook } from '#lib/server/services/libraryShareService.ts';
+import { deleteEbook } from '#lib/server/services/ebookService.ts';
+import { clearEbookHashes } from '#lib/server/services/ebookHashService.ts';
 
 export const DELETE: RequestHandler = async ({ params, locals }) => {
 	if (!locals.user) {

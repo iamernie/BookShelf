@@ -6,11 +6,11 @@
 
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { books } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { books } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
-import { getEbookStream, getContentType, ebookExists } from '$lib/server/services/ebookService';
-import { canReadEbook } from '$lib/server/services/libraryShareService';
+import { getEbookStream, getContentType, ebookExists } from '#lib/server/services/ebookService.ts';
+import { canReadEbook } from '#lib/server/services/libraryShareService.ts';
 import { basename } from 'path';
 
 export const GET: RequestHandler = async ({ params, locals }) => {

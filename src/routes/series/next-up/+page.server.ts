@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getSeriesNextUp } from '$lib/server/services/audibleSuggestService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
+import { getSeriesNextUp } from '#lib/server/services/audibleSuggestService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) {

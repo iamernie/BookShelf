@@ -23,9 +23,9 @@
 		Book
 	} from 'lucide-svelte';
 	import { enhance } from '$app/forms';
-	import type { ChallengeProgress } from '$lib/server/services/goalsService';
-	import IconPicker from '$lib/components/ui/IconPicker.svelte';
-	import LucideIcon from '$lib/components/ui/LucideIcon.svelte';
+	import type { ChallengeProgress } from '#lib/server/services/goalsService.ts';
+	import IconPicker from '#lib/components/ui/IconPicker.svelte';
+	import LucideIcon from '#lib/components/ui/LucideIcon.svelte';
 
 	let { data } = $props();
 

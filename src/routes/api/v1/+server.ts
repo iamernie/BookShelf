@@ -5,7 +5,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateWidgetToken, isApiEnabled } from '$lib/server/services/widgetService';
+import { validateWidgetToken, isApiEnabled } from '#lib/server/services/widgetService.ts';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const token = url.searchParams.get('token');

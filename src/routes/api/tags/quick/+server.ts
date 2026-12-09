@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { quickCreateTag } from '$lib/server/services/tagService';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { quickCreateTag } from '#lib/server/services/tagService.ts';
 
 // Quick create a tag with default color (for use in forms)
 export const POST: RequestHandler = async ({ request, locals }) => {

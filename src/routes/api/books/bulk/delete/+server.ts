@@ -1,10 +1,10 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db, books, bookAuthors, bookSeries, bookTags, userBooks, userBookTags, metadataSuggestions, readingSessions, bookdropQueue } from '$lib/server/db';
+import { db, books, bookAuthors, bookSeries, bookTags, userBooks, userBookTags, metadataSuggestions, readingSessions, bookdropQueue } from '#lib/server/db/index.ts';
 import { eq, inArray } from 'drizzle-orm';
-import { recomputeSeriesStatuses } from '$lib/server/services/statusService';
-import { deleteDecision, partitionBooks } from '$lib/server/services/libraryShareService';
-import { removeBookFromUserLibrary } from '$lib/server/services/userBookService';
+import { recomputeSeriesStatuses } from '#lib/server/services/statusService.ts';
+import { deleteDecision, partitionBooks } from '#lib/server/services/libraryShareService.ts';
+import { removeBookFromUserLibrary } from '#lib/server/services/userBookService.ts';
 import { unlink } from 'fs/promises';
 import { existsSync } from 'fs';
 import path from 'path';

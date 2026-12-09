@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { createPasswordResetToken } from '$lib/server/services/authService';
-import { sendPasswordResetEmail, isEmailConfigured } from '$lib/server/services/emailService';
-import { createLogger } from '$lib/server/services/loggerService';
-import { passwordResetLimiter } from '$lib/server/middleware/rateLimiter';
+import { createPasswordResetToken } from '#lib/server/services/authService.ts';
+import { sendPasswordResetEmail, isEmailConfigured } from '#lib/server/services/emailService.ts';
+import { createLogger } from '#lib/server/services/loggerService.ts';
+import { passwordResetLimiter } from '#lib/server/middleware/rateLimiter.ts';
 
 const log = createLogger('forgot-password');
 

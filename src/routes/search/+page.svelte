@@ -14,8 +14,8 @@
 		Grid,
 		List
 	} from 'lucide-svelte';
-	import BookCard from '$lib/components/book/BookCard.svelte';
-	import BookGrid from '$lib/components/book/BookGrid.svelte';
+	import BookCard from '#lib/components/book/BookCard.svelte';
+	import BookGrid from '#lib/components/book/BookGrid.svelte';
 
 	let { data } = $props();
 
@@ -108,7 +108,7 @@
 	}
 
 	function goToPage(pageNum: number) {
-		const params = new URLSearchParams(page.url.searchParams);
+		const params = new URLSearchParams(page.url.searchParams.toString());
 		params.set('page', pageNum.toString());
 		goto(`/search?${params.toString()}`);
 	}

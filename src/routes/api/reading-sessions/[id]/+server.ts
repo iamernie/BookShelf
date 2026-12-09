@@ -7,9 +7,9 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { endSession } from '$lib/server/services/readingSessionService';
-import { db } from '$lib/server/db';
-import { readingSessions } from '$lib/server/db/schema';
+import { endSession } from '#lib/server/services/readingSessionService.ts';
+import { db } from '#lib/server/db/index.ts';
+import { readingSessions } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 
 export const PATCH: RequestHandler = async ({ params, request }) => {

@@ -1,12 +1,12 @@
 import type { PageServerLoad } from './$types';
-import { getAuthors } from '$lib/server/services/authorService';
-import { getGenres } from '$lib/server/services/genreService';
-import { getTags } from '$lib/server/services/tagService';
-import { getAllSeries } from '$lib/server/services/seriesService';
-import { getNarrators } from '$lib/server/services/narratorService';
-import { getFormats } from '$lib/server/services/formatService';
-import { getStatuses } from '$lib/server/services/statusService';
-import { canManageEntities, hasPermission, isAdmin, Permission } from '$lib/server/services/permissionService';
+import { getAuthors } from '#lib/server/services/authorService.ts';
+import { getGenres } from '#lib/server/services/genreService.ts';
+import { getTags } from '#lib/server/services/tagService.ts';
+import { getAllSeries } from '#lib/server/services/seriesService.ts';
+import { getNarrators } from '#lib/server/services/narratorService.ts';
+import { getFormats } from '#lib/server/services/formatService.ts';
+import { getStatuses } from '#lib/server/services/statusService.ts';
+import { canManageEntities, hasPermission, isAdmin, Permission } from '#lib/server/services/permissionService.ts';
 
 export const load: PageServerLoad = async ({ url, locals }) => {
 	const tab = url.searchParams.get('tab') || 'authors';

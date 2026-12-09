@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { sendTestNotification, sendAdminTestNotification, isNtfyEnabled } from '$lib/server/services/notificationService';
+import { sendTestNotification, sendAdminTestNotification, isNtfyEnabled } from '#lib/server/services/notificationService.ts';
 
 /**
  * POST /api/notifications/test

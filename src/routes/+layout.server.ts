@@ -1,12 +1,12 @@
 import type { LayoutServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { genres, statuses, books, magicShelves, userBooks } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { genres, statuses, books, magicShelves, userBooks } from '#lib/server/db/schema.ts';
 import { sql, eq, count, asc, or, and, ne, inArray } from 'drizzle-orm';
-import { getAllShelves, getShelfBookCounts } from '$lib/server/services/magicShelfService';
-import { getSettingAs } from '$lib/server/services/settingsService';
-import { getLatestVersion, type ChangelogVersion } from '$lib/server/services/changelogService';
-import { getAbsLinkBaseUrl } from '$lib/server/services/absService';
-import { APP_CONFIG } from '$lib/config/app';
+import { getAllShelves, getShelfBookCounts } from '#lib/server/services/magicShelfService.ts';
+import { getSettingAs } from '#lib/server/services/settingsService.ts';
+import { getLatestVersion, type ChangelogVersion } from '#lib/server/services/changelogService.ts';
+import { getAbsLinkBaseUrl } from '#lib/server/services/absService.ts';
+import { APP_CONFIG } from '#lib/config/app.ts';
 
 export const load: LayoutServerLoad = async ({ locals }) => {
 	const userId = locals.user?.id;

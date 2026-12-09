@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Search, Loader2, Headphones, Link } from 'lucide-svelte';
 	import { untrack } from 'svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
+	import Modal from '#lib/components/ui/Modal.svelte';
 
 	interface AbsSearchResult {
 		id: string;

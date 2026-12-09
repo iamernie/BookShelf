@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import { guardedClose, trackDirty } from '$lib/utils/unsavedChanges';
-	import IconPicker from '$lib/components/ui/IconPicker.svelte';
-	import LucideIcon from '$lib/components/ui/LucideIcon.svelte';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import { guardedClose, trackDirty } from '#lib/utils/unsavedChanges.ts';
+	import IconPicker from '#lib/components/ui/IconPicker.svelte';
+	import LucideIcon from '#lib/components/ui/LucideIcon.svelte';
 	import { BookOpen, Edit2, Trash2, AlertCircle, ArrowRight } from 'lucide-svelte';
 
 	// Common format-related icons

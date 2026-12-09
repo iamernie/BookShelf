@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { X, Plus, Trash2 } from 'lucide-svelte';
-	import type { FilterRule, FilterGroup, FilterConfig, FilterOperator } from '$lib/server/services/magicShelfService';
+	import type { FilterRule, FilterGroup, FilterConfig, FilterOperator } from '#lib/server/services/magicShelfService.ts';
 
 	interface OptionItem {
 		id: number;

@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { deleteWidget, updateWidget } from '$lib/server/services/widgetService';
+import { deleteWidget, updateWidget } from '#lib/server/services/widgetService.ts';
 
 // Edit name, theme or item limit of the caller's own widget (type is immutable)
 export const PATCH: RequestHandler = async ({ params, request, locals }) => {

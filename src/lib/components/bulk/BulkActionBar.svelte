@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { X, Tag, CheckCircle, Trash2, SquareCheck, Square, MoreHorizontal, Users, Mic, Library, Layers, BookOpen, Check, ChevronDown } from 'lucide-svelte';
-	import { selectedBooks, selectionCount, hasSelection, selectedIds } from '$lib/stores/selection';
-	import { toasts } from '$lib/stores/toast';
+	import { selectedBooks, selectionCount, hasSelection, selectedIds } from '#lib/stores/selection.ts';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	interface Option {
 		id: number;

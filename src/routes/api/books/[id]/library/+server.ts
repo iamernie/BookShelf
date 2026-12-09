@@ -5,7 +5,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db, books } from '$lib/server/db';
+import { db, books } from '#lib/server/db/index.ts';
 import { eq } from 'drizzle-orm';
 import {
 	addBookToUserLibrary,
@@ -13,10 +13,10 @@ import {
 	getUserBook,
 	updateUserBook,
 	type UpdateUserBookInput
-} from '$lib/server/services/userBookService';
-import { canReachBook } from '$lib/server/services/libraryShareService';
-import { applyStatusChange } from '$lib/server/services/statusService';
-import type { LibraryType } from '$lib/server/db/schema';
+} from '#lib/server/services/userBookService.ts';
+import { canReachBook } from '#lib/server/services/libraryShareService.ts';
+import { applyStatusChange } from '#lib/server/services/statusService.ts';
+import type { LibraryType } from '#lib/server/db/schema.ts';
 
 /**
  * GET /api/books/[id]/library

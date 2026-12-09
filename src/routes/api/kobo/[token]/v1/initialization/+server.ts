@@ -9,7 +9,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateToken } from '$lib/server/services/koboService';
+import { validateToken } from '#lib/server/services/koboService.ts';
 
 // Default Kobo resources template
 // These URLs will be rewritten to point to our server

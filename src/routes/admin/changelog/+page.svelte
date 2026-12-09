@@ -17,7 +17,7 @@
 		Calendar
 	} from 'lucide-svelte';
 	import type { PageData } from './$types';
-	import { formatDate } from '$lib/utils/date';
+	import { formatDate } from '#lib/utils/date.ts';
 
 	let { data }: { data: PageData } = $props();
 

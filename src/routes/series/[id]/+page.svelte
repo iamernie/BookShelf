@@ -21,18 +21,18 @@
 		Headphones,
 		RefreshCw
 	} from 'lucide-svelte';
-	import EntityShareActions from '$lib/components/bulk/EntityShareActions.svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import BookCard from '$lib/components/book/BookCard.svelte';
-	import BookRow from '$lib/components/book/BookRow.svelte';
-	import BookListHeader from '$lib/components/book/BookListHeader.svelte';
-	import BulkActionBar from '$lib/components/bulk/BulkActionBar.svelte';
-	import BulkTagModal from '$lib/components/bulk/BulkTagModal.svelte';
-	import BulkStatusModal from '$lib/components/bulk/BulkStatusModal.svelte';
-	import BulkDeleteModal from '$lib/components/bulk/BulkDeleteModal.svelte';
-	import AudibleSuggestionRow from '$lib/components/series/AudibleSuggestionRow.svelte';
-	import { toasts } from '$lib/stores/toast';
-	import { selectedBooks, selectedIds } from '$lib/stores/selection';
+	import EntityShareActions from '#lib/components/bulk/EntityShareActions.svelte';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import BookCard from '#lib/components/book/BookCard.svelte';
+	import BookRow from '#lib/components/book/BookRow.svelte';
+	import BookListHeader from '#lib/components/book/BookListHeader.svelte';
+	import BulkActionBar from '#lib/components/bulk/BulkActionBar.svelte';
+	import BulkTagModal from '#lib/components/bulk/BulkTagModal.svelte';
+	import BulkStatusModal from '#lib/components/bulk/BulkStatusModal.svelte';
+	import BulkDeleteModal from '#lib/components/bulk/BulkDeleteModal.svelte';
+	import AudibleSuggestionRow from '#lib/components/series/AudibleSuggestionRow.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import { selectedBooks, selectedIds } from '#lib/stores/selection.ts';
 
 	let { data } = $props();
 

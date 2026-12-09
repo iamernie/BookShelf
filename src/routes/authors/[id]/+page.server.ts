@@ -1,14 +1,14 @@
 import type { PageServerLoad } from './$types';
-import { getAuthorWithBooks } from '$lib/server/services/authorService';
-import { getAllTags, getAuthorTags } from '$lib/server/services/tagService';
-import { getAllStatuses } from '$lib/server/services/statusService';
-import { getAllNarrators } from '$lib/server/services/narratorService';
-import { getAllFormats } from '$lib/server/services/formatService';
-import { getAllGenres } from '$lib/server/services/genreService';
-import { getAllAuthors, getAllSeries } from '$lib/server/services/bookService';
-import { hasPermission, Permission, canManageEntities } from '$lib/server/services/permissionService';
-import { getEntityNotes } from '$lib/server/services/entityNotesService';
-import { entityShareState } from '$lib/server/services/libraryShareService';
+import { getAuthorWithBooks } from '#lib/server/services/authorService.ts';
+import { getAllTags, getAuthorTags } from '#lib/server/services/tagService.ts';
+import { getAllStatuses } from '#lib/server/services/statusService.ts';
+import { getAllNarrators } from '#lib/server/services/narratorService.ts';
+import { getAllFormats } from '#lib/server/services/formatService.ts';
+import { getAllGenres } from '#lib/server/services/genreService.ts';
+import { getAllAuthors, getAllSeries } from '#lib/server/services/bookService.ts';
+import { hasPermission, Permission, canManageEntities } from '#lib/server/services/permissionService.ts';
+import { getEntityNotes } from '#lib/server/services/entityNotesService.ts';
+import { entityShareState } from '#lib/server/services/libraryShareService.ts';
 import { error } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ params, locals }) => {

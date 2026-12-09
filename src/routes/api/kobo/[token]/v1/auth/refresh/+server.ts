@@ -8,7 +8,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateToken, registerDevice } from '$lib/server/services/koboService';
+import { validateToken, registerDevice } from '#lib/server/services/koboService.ts';
 
 export const POST: RequestHandler = async ({ params, request }) => {
 	const { token } = params;

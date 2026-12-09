@@ -3,9 +3,9 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { Search, Plus, Disc } from 'lucide-svelte';
-	import FormatCard from '$lib/components/format/FormatCard.svelte';
-	import FormatModal from '$lib/components/format/FormatModal.svelte';
-	import { toasts } from '$lib/stores/toast';
+	import FormatCard from '#lib/components/format/FormatCard.svelte';
+	import FormatModal from '#lib/components/format/FormatModal.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	let { data } = $props();
 

@@ -4,7 +4,7 @@
  * only by its capability key. Also holds the v1 API token and toggle helpers.
  */
 
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	books,
 	authors,
@@ -17,10 +17,10 @@ import {
 	userBooks,
 	users,
 	widgetInstances
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { eq, sql, desc, asc, and, or, isNull, isNotNull, gte, lt, gt, ne, inArray } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
-import { currentYearInAppTz, todayInAppTz } from '$lib/server/utils/appTime';
+import { currentYearInAppTz, todayInAppTz } from '#lib/server/utils/appTime.ts';
 import crypto from 'crypto';
 import { createLogger } from './loggerService';
 

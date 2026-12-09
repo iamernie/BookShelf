@@ -5,8 +5,8 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateWidgetToken, isApiEnabled } from '$lib/server/services/widgetService';
-import { db, statuses } from '$lib/server/db';
+import { validateWidgetToken, isApiEnabled } from '#lib/server/services/widgetService.ts';
+import { db, statuses } from '#lib/server/db/index.ts';
 import { asc } from 'drizzle-orm';
 
 export const GET: RequestHandler = async ({ url }) => {

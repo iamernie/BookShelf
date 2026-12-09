@@ -15,11 +15,11 @@ import {
 	fuzzyMatchAuthor,
 	normalizeString,
 	type ParsedBook
-} from '$lib/server/services/importService';
-import { db, books, authors, series, narrators, statuses, formats, genres } from '$lib/server/db';
+} from '#lib/server/services/importService.ts';
+import { db, books, authors, series, narrators, statuses, formats, genres } from '#lib/server/db/index.ts';
 import { eq, asc, like } from 'drizzle-orm';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { createBook } from '$lib/server/services/bookService';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { createBook } from '#lib/server/services/bookService.ts';
 
 // Temporary storage for parsed import data (in production, use session or redis)
 const importSessions = new Map<string, { parsedBooks: ParsedBook[]; timestamp: number }>();

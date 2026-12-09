@@ -5,14 +5,14 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateWidgetToken, isApiEnabled } from '$lib/server/services/widgetService';
-import { updateBook, deleteBook, AbsItemAlreadyLinkedError, type CreateBookData } from '$lib/server/services/bookService';
-import { applyAbsTagParity } from '$lib/server/services/absService';
-import { applyStatusChange, getDefaultOwnerId as getDefaultUserId } from '$lib/server/services/statusService';
-import { findOrCreateNarratorByName } from '$lib/server/services/narratorService';
-import { db, books, authors, series, bookAuthors, bookSeries, bookTags, tags, statuses, genres, formats, narrators } from '$lib/server/db';
+import { validateWidgetToken, isApiEnabled } from '#lib/server/services/widgetService.ts';
+import { updateBook, deleteBook, AbsItemAlreadyLinkedError, type CreateBookData } from '#lib/server/services/bookService.ts';
+import { applyAbsTagParity } from '#lib/server/services/absService.ts';
+import { applyStatusChange, getDefaultOwnerId as getDefaultUserId } from '#lib/server/services/statusService.ts';
+import { findOrCreateNarratorByName } from '#lib/server/services/narratorService.ts';
+import { db, books, authors, series, bookAuthors, bookSeries, bookTags, tags, statuses, genres, formats, narrators } from '#lib/server/db/index.ts';
 import { eq, sql } from 'drizzle-orm';
-import { overlayPersonal } from '$lib/server/services/personalState';
+import { overlayPersonal } from '#lib/server/services/personalState.ts';
 
 // Helper to validate token and check API enabled
 async function validateRequest(token: string | null): Promise<{ valid: boolean; error?: string; status?: number }> {

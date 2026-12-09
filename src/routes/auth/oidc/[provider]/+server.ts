@@ -6,9 +6,9 @@ import {
 	generateState,
 	generateNonce,
 	type OidcState
-} from '$lib/server/services/oidcService';
-import { env } from '$env/dynamic/private';
-import { shouldUseSecureCookies } from '$lib/server/utils/cookies';
+} from '#lib/server/services/oidcService.ts';
+const env = process.env as Record<string, string | undefined>;
+import { shouldUseSecureCookies } from '#lib/server/utils/cookies.ts';
 
 export const GET: RequestHandler = async ({ params, cookies, url, locals }) => {
 	const { provider: providerSlug } = params;
@@ -51,5 +51,5 @@ export const GET: RequestHandler = async ({ params, cookies, url, locals }) => {
 
 	// Build authorization URL and redirect to OIDC provider
 	const authUrl = await buildAuthorizationUrl(provider, redirectUri, state, nonce);
-	throw redirect(302, authUrl);
+	throw redirect(302, authUrl, { external: true });
 };

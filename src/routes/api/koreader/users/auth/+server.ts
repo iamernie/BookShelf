@@ -14,7 +14,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateKoreaderAuth } from '$lib/server/services/koreaderService';
+import { validateKoreaderAuth } from '#lib/server/services/koreaderService.ts';
 
 export const GET: RequestHandler = async ({ request }) => {
 	const username = request.headers.get('x-auth-user');

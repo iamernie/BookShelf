@@ -7,8 +7,8 @@
  * - Settings management
  */
 
-import { db } from '$lib/server/db';
-import { koboUsers, koboDevices, koboSyncState, koboReadingState, tags, bookTags, books, userBooks } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { koboUsers, koboDevices, koboSyncState, koboReadingState, tags, bookTags, books, userBooks } from '#lib/server/db/schema.ts';
 import { eq, and, inArray } from 'drizzle-orm';
 import { randomUUID } from 'crypto';
 

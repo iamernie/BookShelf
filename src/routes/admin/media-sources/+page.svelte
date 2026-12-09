@@ -11,8 +11,8 @@
 		Lock,
 		GripVertical
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import LucideIcon from '$lib/components/ui/LucideIcon.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import LucideIcon from '#lib/components/ui/LucideIcon.svelte';
 
 	let { data } = $props();
 

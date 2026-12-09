@@ -4,7 +4,7 @@
  */
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { openApiSpec } from '$lib/server/openapi';
+import { openApiSpec } from '#lib/server/openapi.ts';
 
 export const GET: RequestHandler = async () => {
 	return json(openApiSpec);

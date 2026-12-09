@@ -7,8 +7,8 @@ import {
 	getSharedLibraries,
 	updateSharePermission,
 	getShareableUsers
-} from '$lib/server/services/libraryShareService';
-import type { LibrarySharePermission } from '$lib/server/db/schema';
+} from '#lib/server/services/libraryShareService.ts';
+import type { LibrarySharePermission } from '#lib/server/db/schema.ts';
 
 /**
  * GET /api/library/shares

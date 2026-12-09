@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { User, BookOpen, Star, TrendingUp } from 'lucide-svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
 
 	interface TagInfo {
 		id: number;

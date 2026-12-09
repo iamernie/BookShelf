@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { isAdmin } from '$lib/server/services/permissionService';
-import { getStatusById, updateStatusName, getBooksByStatus } from '$lib/server/services/statusService';
+import { isAdmin } from '#lib/server/services/permissionService.ts';
+import { getStatusById, updateStatusName, getBooksByStatus } from '#lib/server/services/statusService.ts';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	const id = parseInt(params.id);

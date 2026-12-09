@@ -3,8 +3,8 @@
 	import { page } from '$app/state';
 	import { tick } from 'svelte';
 	import { ArrowLeft, Loader2, Library, Hash, BookOpen, Tag } from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
 
 	let { data } = $props();
 	const series = data.series;

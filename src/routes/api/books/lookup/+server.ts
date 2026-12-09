@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { lookupByIsbn, searchByName, isLookupError } from '$lib/server/services/bookLookupService';
+import { lookupByIsbn, searchByName, isLookupError } from '#lib/server/services/bookLookupService.ts';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const isbn = url.searchParams.get('isbn');

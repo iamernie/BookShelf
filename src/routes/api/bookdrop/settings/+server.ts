@@ -1,11 +1,11 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getSettings, saveSettings } from '$lib/server/services/bookdropService';
+import { getSettings, saveSettings } from '#lib/server/services/bookdropService.ts';
 import {
 	startWatcher,
 	stopWatcher,
 	isWatcherRunning
-} from '$lib/server/services/fileWatcherService';
+} from '#lib/server/services/fileWatcherService.ts';
 
 // GET /api/bookdrop/settings - Get BookDrop settings
 export const GET: RequestHandler = async ({ locals }) => {

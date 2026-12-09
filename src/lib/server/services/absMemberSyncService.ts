@@ -21,9 +21,9 @@
  */
 
 import { and, asc, eq, inArray, isNotNull, sql } from 'drizzle-orm';
-import { env } from '$env/dynamic/private';
-import { db, migrateAbsSiteConnection } from '$lib/server/db';
-import { absMemberItemState, absSyncMemberRuns, absUserConnections, books, userBooks, users, type AbsUserConnection } from '$lib/server/db/schema';
+const env = process.env as Record<string, string | undefined>;
+import { db, migrateAbsSiteConnection } from '#lib/server/db/index.ts';
+import { absMemberItemState, absSyncMemberRuns, absUserConnections, books, userBooks, users, type AbsUserConnection } from '#lib/server/db/schema.ts';
 import { AbsHttpError, describeError, getAbsConfig, type AbsConfig, type AbsMediaProgress } from './absService';
 import { normalizeAsin, normalizeIsbn } from './absMatch';
 import {
@@ -42,7 +42,7 @@ import {
 import { applyStatusChange, getStatusByKey } from './statusService';
 import { notifyAbsConnectionProblem } from './notificationService';
 import { createLogger } from './loggerService';
-import { dateInAppTz, todayInAppTz } from '$lib/server/utils/appTime';
+import { dateInAppTz, todayInAppTz } from '#lib/server/utils/appTime.ts';
 
 const log = createLogger('abs-members');
 

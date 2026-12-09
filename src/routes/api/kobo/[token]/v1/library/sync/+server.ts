@@ -9,8 +9,8 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateToken, updateDeviceLastSync } from '$lib/server/services/koboService';
-import { syncLibrary, encodeSyncToken } from '$lib/server/services/koboSyncService';
+import { validateToken, updateDeviceLastSync } from '#lib/server/services/koboService.ts';
+import { syncLibrary, encodeSyncToken } from '#lib/server/services/koboSyncService.ts';
 
 export const GET: RequestHandler = async ({ params, url, request }) => {
 	const { token } = params;

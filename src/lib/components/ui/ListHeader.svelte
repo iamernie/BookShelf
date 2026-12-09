@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ArrowUp, ArrowDown } from 'lucide-svelte';
-	import type { ListColumn, SortOrder } from '$lib/utils/browse';
+	import type { ListColumn, SortOrder } from '#lib/utils/browse.ts';
 
 	let {
 		gridClass,

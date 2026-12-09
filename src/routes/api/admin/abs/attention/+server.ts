@@ -6,7 +6,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { listAttention, type AttentionStatus } from '$lib/server/services/absAttentionService';
+import { listAttention, type AttentionStatus } from '#lib/server/services/absAttentionService.ts';
 
 const STATUSES: AttentionStatus[] = ['open', 'ignored', 'resolved'];
 

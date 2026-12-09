@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getReadingTimeline } from '$lib/server/services/statsService';
+import { getReadingTimeline } from '#lib/server/services/statsService.ts';
 
 export const GET: RequestHandler = async ({ url, locals }) => {
 	const yearParam = url.searchParams.get('year');

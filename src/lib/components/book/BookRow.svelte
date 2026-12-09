@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { BookOpen, Star, FileText, Headphones } from 'lucide-svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import type { BookCardData } from '$lib/types';
-	import { isPrerelease, formatReleaseTooltip } from '$lib/utils/date';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import type { BookCardData } from '#lib/types/index.ts';
+	import { isPrerelease, formatReleaseTooltip } from '#lib/utils/date.ts';
 
 	let {
 		book,

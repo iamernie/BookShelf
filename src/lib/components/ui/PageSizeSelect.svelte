@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { BROWSE_SURFACES, type BrowseSurface } from '$lib/utils/browse';
+	import { BROWSE_SURFACES, type BrowseSurface } from '#lib/utils/browse.ts';
 
 	let {
 		surface,

@@ -1,9 +1,9 @@
 import type { PageServerLoad } from './$types';
-import { getNarratorById, getBooksByNarrator, getNarratorTags } from '$lib/server/services/narratorService';
-import { getAllTags } from '$lib/server/services/tagService';
-import { getEntityNotes } from '$lib/server/services/entityNotesService';
-import { entityShareState } from '$lib/server/services/libraryShareService';
-import { hasPermission, Permission, canManageEntities } from '$lib/server/services/permissionService';
+import { getNarratorById, getBooksByNarrator, getNarratorTags } from '#lib/server/services/narratorService.ts';
+import { getAllTags } from '#lib/server/services/tagService.ts';
+import { getEntityNotes } from '#lib/server/services/entityNotesService.ts';
+import { entityShareState } from '#lib/server/services/libraryShareService.ts';
+import { hasPermission, Permission, canManageEntities } from '#lib/server/services/permissionService.ts';
 import { error } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ params, locals }) => {

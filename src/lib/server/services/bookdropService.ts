@@ -1,4 +1,4 @@
-import { db, bookdropQueue, bookdropSettings, books, authors, bookAuthors, formats, statuses } from '$lib/server/db';
+import { db, bookdropQueue, bookdropSettings, books, authors, bookAuthors, formats, statuses } from '#lib/server/db/index.ts';
 import { eq, and, desc, asc, isNull, sql } from 'drizzle-orm';
 import { extractEbookMetadata, saveCoverImage, saveEbookFile, type EbookMetadata } from './ebookMetadataService';
 import { rememberEbookHash } from './ebookHashService';
@@ -8,7 +8,7 @@ import { createHash } from 'crypto';
 import { readFile, unlink, rename, mkdir, stat } from 'fs/promises';
 import { existsSync } from 'fs';
 import path from 'path';
-import type { BookdropQueueItem, BookdropSettings, LibraryType } from '$lib/server/db/schema';
+import type { BookdropQueueItem, BookdropSettings, LibraryType } from '#lib/server/db/schema.ts';
 
 // Types for BookDrop
 export interface QueueItemWithMetadata extends BookdropQueueItem {

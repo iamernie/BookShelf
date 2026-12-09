@@ -18,7 +18,7 @@ import {
 	deleteKoreaderUser,
 	getAllProgress,
 	getRecentProgress
-} from '$lib/server/services/koreaderService';
+} from '#lib/server/services/koreaderService.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	if (!locals.user) {

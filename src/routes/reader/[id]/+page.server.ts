@@ -1,12 +1,12 @@
 import { redirect, error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { books, authors, series, bookAuthors, bookSeries } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { books, authors, series, bookAuthors, bookSeries } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
-import { ebookExists, parseReadingProgress } from '$lib/server/services/ebookService';
-import { canReadEbook, canReachBook } from '$lib/server/services/libraryShareService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { getOwnPosition } from '$lib/server/services/personalState';
+import { ebookExists, parseReadingProgress } from '#lib/server/services/ebookService.ts';
+import { canReadEbook, canReachBook } from '#lib/server/services/libraryShareService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { getOwnPosition } from '#lib/server/services/personalState.ts';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	if (!locals.user) {

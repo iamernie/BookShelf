@@ -1,9 +1,9 @@
 import type { PageServerLoad } from './$types';
-import { getSeriesWithBooks } from '$lib/server/services/seriesService';
-import { db, seriesTags, tags, seriesStatuses, genres } from '$lib/server/db';
+import { getSeriesWithBooks } from '#lib/server/services/seriesService.ts';
+import { db, seriesTags, tags, seriesStatuses, genres } from '#lib/server/db/index.ts';
 import { eq, asc } from 'drizzle-orm';
 import { error } from '@sveltejs/kit';
-import { canManageEntities } from '$lib/server/services/permissionService';
+import { canManageEntities } from '#lib/server/services/permissionService.ts';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	if (!canManageEntities(locals.user ?? null)) {

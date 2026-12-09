@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { resendVerificationEmail } from '$lib/server/services/authService';
-import { sendVerificationEmail, isEmailConfigured } from '$lib/server/services/emailService';
-import { getSetting } from '$lib/server/services/settingsService';
-import { createLogger } from '$lib/server/services/loggerService';
+import { resendVerificationEmail } from '#lib/server/services/authService.ts';
+import { sendVerificationEmail, isEmailConfigured } from '#lib/server/services/emailService.ts';
+import { getSetting } from '#lib/server/services/settingsService.ts';
+import { createLogger } from '#lib/server/services/loggerService.ts';
 
 const log = createLogger('resend-verification');
 

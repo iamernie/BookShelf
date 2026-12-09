@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { runDiagnostics } from '$lib/server/services/diagnosticService';
+import { runDiagnostics } from '#lib/server/services/diagnosticService.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	// Admin-only access

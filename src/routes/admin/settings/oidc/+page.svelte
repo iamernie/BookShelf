@@ -16,9 +16,9 @@
 		EyeOff,
 		ChevronLeft
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import LocalLoginPanel from '$lib/components/admin/LocalLoginPanel.svelte';
-	import ConfirmDialog from '$lib/components/admin/ConfirmDialog.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import LocalLoginPanel from '#lib/components/admin/LocalLoginPanel.svelte';
+	import ConfirmDialog from '#lib/components/admin/ConfirmDialog.svelte';
 
 	interface Provider {
 		id: number;

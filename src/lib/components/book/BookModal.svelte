@@ -1,19 +1,19 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Modal from '$lib/components/ui/Modal.svelte';
-	import MetadataSearchModal from '$lib/components/book/MetadataSearchModal.svelte';
+	import Modal from '#lib/components/ui/Modal.svelte';
+	import MetadataSearchModal from '#lib/components/book/MetadataSearchModal.svelte';
 	import {
 		BookOpen, Star, Calendar, Edit2, Trash2, BookMarked, User, Library, Tag, X,
 		Info, AlignLeft, Fingerprint, Image, CalendarDays, Tablet, Download, Search, Loader2, Database, Plus, Headphones, ExternalLink
 	} from 'lucide-svelte';
-	import type { BookWithRelations } from '$lib/server/services/bookService';
-	import { toasts } from '$lib/stores/toast';
-	import { toInputDate, isPrerelease, formatReleaseTooltip } from '$lib/utils/date';
-	import AbsLinkSection from '$lib/components/audiobook/AbsLinkSection.svelte';
-	import { applyMetadataResult, metadataApplyToast, type MetadataResult } from '$lib/utils/bookMetadataApply';
-	import { findByNameKey, nameMatchesSearch } from '$lib/utils/nameNormalization';
-	import { pushLayer } from '$lib/utils/layers';
-	import { guardedClose, guardNavigation, sortedIds, trackDirty } from '$lib/utils/unsavedChanges';
+	import type { BookWithRelations } from '#lib/server/services/bookService.ts';
+	import { toasts } from '#lib/stores/toast.ts';
+	import { toInputDate, isPrerelease, formatReleaseTooltip } from '#lib/utils/date.ts';
+	import AbsLinkSection from '#lib/components/audiobook/AbsLinkSection.svelte';
+	import { applyMetadataResult, metadataApplyToast, type MetadataResult } from '#lib/utils/bookMetadataApply.ts';
+	import { findByNameKey, nameMatchesSearch } from '#lib/utils/nameNormalization.ts';
+	import { pushLayer } from '#lib/utils/layers.ts';
+	import { guardedClose, guardNavigation, sortedIds, trackDirty } from '#lib/utils/unsavedChanges.ts';
 
 	interface FormOptions {
 		statuses: { id: number; name: string; color: string | null }[];

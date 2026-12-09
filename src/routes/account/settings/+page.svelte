@@ -37,9 +37,9 @@
 		Power,
 		Tag
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import AbsAccountCard from '$lib/components/audiobook/AbsAccountCard.svelte';
-	import { theme as themeStore, type Theme } from '$lib/stores/theme';
+	import { toasts } from '#lib/stores/toast.ts';
+	import AbsAccountCard from '#lib/components/audiobook/AbsAccountCard.svelte';
+	import { theme as themeStore, type Theme } from '#lib/stores/theme.ts';
 
 	let { data } = $props();
 

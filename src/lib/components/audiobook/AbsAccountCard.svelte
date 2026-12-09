@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Headphones, Loader2, Unlink, KeyRound, AlertCircle, Info } from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	interface Connection {
 		connected: boolean;

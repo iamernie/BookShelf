@@ -1,10 +1,10 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { login, isEmailVerified, getUserByEmail, getUserApprovalStatus } from '$lib/server/services/authService';
-import { getSetting } from '$lib/server/services/settingsService';
-import { loginLimiter } from '$lib/server/middleware/rateLimiter';
-import { getSessionCookieOptions } from '$lib/server/utils/cookies';
-import { checkLocalLoginGate, recordBypassLogin, BYPASS_COOKIE } from '$lib/server/services/localLoginService';
+import { login, isEmailVerified, getUserByEmail, getUserApprovalStatus } from '#lib/server/services/authService.ts';
+import { getSetting } from '#lib/server/services/settingsService.ts';
+import { loginLimiter } from '#lib/server/middleware/rateLimiter.ts';
+import { getSessionCookieOptions } from '#lib/server/utils/cookies.ts';
+import { checkLocalLoginGate, recordBypassLogin, BYPASS_COOKIE } from '#lib/server/services/localLoginService.ts';
 
 export const POST: RequestHandler = async ({ request, cookies }) => {
 	// Password sign-in switch first, before the limiter, the body and login(): a refused attempt

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Tag, Check, Search, X } from 'lucide-svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import { toasts } from '$lib/stores/toast';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	interface TagItem {
 		id: number;

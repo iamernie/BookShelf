@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db, bookTags } from '$lib/server/db';
+import { db, bookTags } from '#lib/server/db/index.ts';
 import { eq, and, inArray, sql } from 'drizzle-orm';
-import { canEditBookCatalog, partitionBooks } from '$lib/server/services/libraryShareService';
+import { canEditBookCatalog, partitionBooks } from '#lib/server/services/libraryShareService.ts';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) {

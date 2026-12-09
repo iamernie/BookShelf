@@ -1,6 +1,6 @@
-import { db, statuses, books, users, userBooks, series, seriesStatuses, bookSeries } from '$lib/server/db';
+import { db, statuses, books, users, userBooks, series, seriesStatuses, bookSeries } from '#lib/server/db/index.ts';
 import { eq, asc, sql, and, inArray } from 'drizzle-orm';
-import { todayInAppTz } from '$lib/server/utils/appTime';
+import { todayInAppTz } from '#lib/server/utils/appTime.ts';
 import { notifyBookCompleted, checkAndNotifySeriesCompletion } from './notificationService';
 
 // Infer Status type from schema

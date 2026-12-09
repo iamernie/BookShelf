@@ -9,15 +9,15 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { books } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { books } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
-import { parseReadingProgress, stringifyReadingProgress } from '$lib/server/services/ebookService';
-import type { ReadingProgress } from '$lib/server/services/ebookService';
-import { syncProgressFromBrowser } from '$lib/server/services/koreaderService';
-import { syncFromWebReader as syncKoboProgress } from '$lib/server/services/koboReadingStateService';
-import { canReadEbook } from '$lib/server/services/libraryShareService';
-import { getOwnPosition, writeOwnPosition } from '$lib/server/services/personalState';
+import { parseReadingProgress, stringifyReadingProgress } from '#lib/server/services/ebookService.ts';
+import type { ReadingProgress } from '#lib/server/services/ebookService.ts';
+import { syncProgressFromBrowser } from '#lib/server/services/koreaderService.ts';
+import { syncFromWebReader as syncKoboProgress } from '#lib/server/services/koboReadingStateService.ts';
+import { canReadEbook } from '#lib/server/services/libraryShareService.ts';
+import { getOwnPosition, writeOwnPosition } from '#lib/server/services/personalState.ts';
 
 // Page values are optional: anything unusable is dropped, the save still goes through.
 // 0 is a real value here, it's the first page of a comic.

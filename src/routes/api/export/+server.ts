@@ -4,7 +4,7 @@
  */
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { exportLibrary, type ExportOptions } from '$lib/server/services/exportService';
+import { exportLibrary, type ExportOptions } from '#lib/server/services/exportService.ts';
 
 export const GET: RequestHandler = async ({ url, locals }) => {
 	if (!locals.user) {

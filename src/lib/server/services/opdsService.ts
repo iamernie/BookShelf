@@ -1,4 +1,4 @@
-import { db, books, authors, series, genres, bookAuthors, bookSeries } from '$lib/server/db';
+import { db, books, authors, series, genres, bookAuthors, bookSeries } from '#lib/server/db/index.ts';
 import { eq, desc, asc, like, sql, and, or, type SQL } from 'drizzle-orm';
 import { readableBookCond, type Viewer } from './libraryShareService';
 

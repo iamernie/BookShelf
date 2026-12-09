@@ -32,20 +32,20 @@
 		ExternalLink as LinkIcon,
 		Play
 	} from 'lucide-svelte';
-	import { toasts } from '$lib/stores/toast';
-	import { formatDate } from '$lib/utils/date';
-	import { applyMetadataResult, metadataApplyToast, parseSeriesNumber, type MetadataResult } from '$lib/utils/bookMetadataApply';
-	import { confirmDiscard, guardNavigation } from '$lib/utils/unsavedChanges';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import LucideIcon from '$lib/components/ui/LucideIcon.svelte';
-	import InlineTagEditor from '$lib/components/tag/InlineTagEditor.svelte';
-	import MetadataSearchModal from '$lib/components/book/MetadataSearchModal.svelte';
-	import AbsLinkSection from '$lib/components/audiobook/AbsLinkSection.svelte';
-	import AbsPlayerModal from '$lib/components/book/AbsPlayerModal.svelte';
-	import SeriesNotesDigest from '$lib/components/series/SeriesNotesDigest.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
+	import { formatDate } from '#lib/utils/date.ts';
+	import { applyMetadataResult, metadataApplyToast, parseSeriesNumber, type MetadataResult } from '#lib/utils/bookMetadataApply.ts';
+	import { confirmDiscard, guardNavigation } from '#lib/utils/unsavedChanges.ts';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import LucideIcon from '#lib/components/ui/LucideIcon.svelte';
+	import InlineTagEditor from '#lib/components/tag/InlineTagEditor.svelte';
+	import MetadataSearchModal from '#lib/components/book/MetadataSearchModal.svelte';
+	import AbsLinkSection from '#lib/components/audiobook/AbsLinkSection.svelte';
+	import AbsPlayerModal from '#lib/components/book/AbsPlayerModal.svelte';
+	import SeriesNotesDigest from '#lib/components/series/SeriesNotesDigest.svelte';
 	import { RefreshCw } from 'lucide-svelte';
 
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 
 	let { data } = $props();
 

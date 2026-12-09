@@ -4,7 +4,7 @@ import {
 	getLocalLoginAdminState,
 	getBypassUrl,
 	setLocalLoginDisabled
-} from '$lib/server/services/localLoginService';
+} from '#lib/server/services/localLoginService.ts';
 
 const NO_STORE = { 'Cache-Control': 'no-store' };
 
@@ -30,7 +30,7 @@ export const PUT: RequestHandler = async ({ locals, request }) => {
 	}
 	const result = await setLocalLoginDisabled(body.disabled, user);
 	if (!result.ok) {
-		throw error(409, { message: result.message, code: result.code });
+		throw error(409, result.message, { code: result.code });
 	}
 	return json(result, { headers: NO_STORE });
 };

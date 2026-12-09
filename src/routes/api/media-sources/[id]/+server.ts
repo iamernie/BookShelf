@@ -8,7 +8,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getMediaSourceById, updateMediaSource, deleteMediaSource } from '$lib/server/services/mediaSourceService';
+import { getMediaSourceById, updateMediaSource, deleteMediaSource } from '#lib/server/services/mediaSourceService.ts';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	if (!locals.user) {

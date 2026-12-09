@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getAllSeries, type SeriesSort } from '$lib/server/services/seriesService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { browseCookieName, pastEndRedirect, resolveBrowse } from '$lib/utils/browse';
+import { getAllSeries, type SeriesSort } from '#lib/server/services/seriesService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { browseCookieName, pastEndRedirect, resolveBrowse } from '#lib/utils/browse.ts';
 
 export const load: PageServerLoad = async ({ url, locals, cookies }) => {
 	// URL params win; the saved browse cookie fills in sort, order, limit and the view

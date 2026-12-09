@@ -1,11 +1,11 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { signup, getUserByEmail } from '$lib/server/services/authService';
-import { getSetting } from '$lib/server/services/settingsService';
-import { sendVerificationEmail, isEmailConfigured } from '$lib/server/services/emailService';
-import { validateInviteCode, useInviteCode } from '$lib/server/services/inviteCodeService';
-import { createLogger } from '$lib/server/services/loggerService';
-import { signupLimiter } from '$lib/server/middleware/rateLimiter';
+import { signup, getUserByEmail } from '#lib/server/services/authService.ts';
+import { getSetting } from '#lib/server/services/settingsService.ts';
+import { sendVerificationEmail, isEmailConfigured } from '#lib/server/services/emailService.ts';
+import { validateInviteCode, useInviteCode } from '#lib/server/services/inviteCodeService.ts';
+import { createLogger } from '#lib/server/services/loggerService.ts';
+import { signupLimiter } from '#lib/server/middleware/rateLimiter.ts';
 
 const log = createLogger('signup');
 

@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getAvailablePlaceholders } from '$lib/server/services/settingsService';
-import { previewPatternWithExample } from '$lib/server/services/fileNamingService';
+import { getAvailablePlaceholders } from '#lib/server/services/settingsService.ts';
+import { previewPatternWithExample } from '#lib/server/services/fileNamingService.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	if (!locals.user) {

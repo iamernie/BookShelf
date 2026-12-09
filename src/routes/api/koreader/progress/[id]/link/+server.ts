@@ -9,11 +9,11 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { koreaderProgress, books } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { koreaderProgress, books } from '#lib/server/db/schema.ts';
 import { eq, and } from 'drizzle-orm';
-import { rememberEbookHash, forgetManualHash } from '$lib/server/services/ebookHashService';
-import { holdsBook } from '$lib/server/services/libraryShareService';
+import { rememberEbookHash, forgetManualHash } from '#lib/server/services/ebookHashService.ts';
+import { holdsBook } from '#lib/server/services/libraryShareService.ts';
 
 export const POST: RequestHandler = async ({ params, request, locals }) => {
 	if (!locals.user) {

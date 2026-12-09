@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { error, redirect } from '@sveltejs/kit';
-import { getUsers, getUserCountsByRole, VALID_ROLES } from '$lib/server/services/userService';
+import { getUsers, getUserCountsByRole, VALID_ROLES } from '#lib/server/services/userService.ts';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	if (!locals.user || locals.user.role !== 'admin') {

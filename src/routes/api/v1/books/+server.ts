@@ -5,12 +5,12 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateWidgetToken, isApiEnabled } from '$lib/server/services/widgetService';
-import { createBook, AbsItemAlreadyLinkedError, type CreateBookData } from '$lib/server/services/bookService';
-import { findOrCreateNarratorByName } from '$lib/server/services/narratorService';
-import { db, books, authors, series, bookAuthors, bookSeries, bookTags, tags, statuses, genres, formats, narrators, users } from '$lib/server/db';
+import { validateWidgetToken, isApiEnabled } from '#lib/server/services/widgetService.ts';
+import { createBook, AbsItemAlreadyLinkedError, type CreateBookData } from '#lib/server/services/bookService.ts';
+import { findOrCreateNarratorByName } from '#lib/server/services/narratorService.ts';
+import { db, books, authors, series, bookAuthors, bookSeries, bookTags, tags, statuses, genres, formats, narrators, users } from '#lib/server/db/index.ts';
 import { eq, sql, desc, asc, and, inArray, isNull } from 'drizzle-orm';
-import { personalCols, overlayPersonal } from '$lib/server/services/personalState';
+import { personalCols, overlayPersonal } from '#lib/server/services/personalState.ts';
 
 // Helper to validate token and check API enabled
 async function validateRequest(token: string | null): Promise<{ valid: boolean; error?: string; status?: number }> {

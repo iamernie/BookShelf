@@ -7,8 +7,8 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getSyncCadence, listMemberConnections } from '$lib/server/services/absConnectionService';
-import { secretBoxRefusal } from '$lib/server/services/secretBox';
+import { getSyncCadence, listMemberConnections } from '#lib/server/services/absConnectionService.ts';
+import { secretBoxRefusal } from '#lib/server/services/secretBox.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	if (!locals.user || locals.user.role !== 'admin') {

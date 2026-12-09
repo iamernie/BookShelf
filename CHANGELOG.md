@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.39.0] - 2026-12-09
+
+### Changed
+- SvelteKit 3: the app now runs on SvelteKit 3.3.1 with Vite 8, TypeScript 6, adapter-node 6 and Svelte 5.60. This clears all four open @sveltejs/kit security advisories (form-data DoS, query.batch collision, untrusted redirect, cache-control header XSS), which are patched only in SvelteKit 3.
+- Internal imports moved from the old $lib alias to #lib with explicit file extensions.
+- All app configuration now lives in vite.config.ts inside the SvelteKit Vite plugin (svelte.config.js is gone); the trustedOrigins CSRF setting moved with it.
+- The service worker precaches from the new $app/manifest asset lists and registers as a module-type worker.
+- The four code-carrying error responses now use SvelteKit 3's three-argument error() form, and the global error handler now sorts expected errors (app errors and framework 404s, including e-reader OPDS polls) from real faults, keeping expected ones out of the error log.
+- Server-only code reads environment variables from process.env directly; SvelteKit 3's typed env modules are carded as a follow-up.
+- Clicking a nav link for the page you are already on now refreshes that page's data (SvelteKit 3 behavior, no opt-out).
+
+### Fixed
+- SSO sign-in: the redirect out to the identity provider is now explicitly allowed as an external redirect (SvelteKit 3 forbids them by default).
+- The add-to-library page no longer ships a redundant reduced user object with its page data (the layout already provides it).
+
 ## [2.38.0] - 2026-11-18
 
 ### Added

@@ -1,9 +1,9 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { canReachBook } from '$lib/server/services/libraryShareService';
-import { getBookById, getStatuses, getGenres, getFormats, getNarrators, getTags, getAllAuthors, getAllSeries } from '$lib/server/services/bookService';
-import { getAllMediaSources, getBookMediaSources } from '$lib/server/services/mediaSourceService';
-import { getAbsLinkBaseUrl } from '$lib/server/services/absService';
+import { canReachBook } from '#lib/server/services/libraryShareService.ts';
+import { getBookById, getStatuses, getGenres, getFormats, getNarrators, getTags, getAllAuthors, getAllSeries } from '#lib/server/services/bookService.ts';
+import { getAllMediaSources, getBookMediaSources } from '#lib/server/services/mediaSourceService.ts';
+import { getAbsLinkBaseUrl } from '#lib/server/services/absService.ts';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const id = parseInt(params.id);

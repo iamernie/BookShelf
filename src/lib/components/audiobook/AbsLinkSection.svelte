@@ -2,7 +2,7 @@
 	import { Loader2, Search, Unlink, AlertTriangle, RefreshCw } from 'lucide-svelte';
 	import AbsLinkModal from './AbsLinkModal.svelte';
 	import AbsItemDetails from './AbsItemDetails.svelte';
-	import { toasts } from '$lib/stores/toast';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	interface Props {
 		bookId: number;

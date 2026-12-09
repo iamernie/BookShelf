@@ -6,7 +6,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getSeriesNextUp } from '$lib/server/services/audibleSuggestService';
+import { getSeriesNextUp } from '#lib/server/services/audibleSuggestService.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	if (!locals.user) {

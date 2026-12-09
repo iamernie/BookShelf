@@ -12,7 +12,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { applyAttentionAction, type AttentionAction } from '$lib/server/services/absAttentionService';
+import { applyAttentionAction, type AttentionAction } from '#lib/server/services/absAttentionService.ts';
 
 function parseAction(body: unknown): AttentionAction | null {
 	if (!body || typeof body !== 'object') return null;

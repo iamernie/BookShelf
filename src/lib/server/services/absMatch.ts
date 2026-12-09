@@ -18,7 +18,7 @@
  * print/ebook record of the same book instead of creating a duplicate audio record.
  */
 
-import { duplicateNameKey } from '$lib/server/utils/nameNormalization';
+import { duplicateNameKey } from '#lib/server/utils/nameNormalization.ts';
 
 export type MatchTier = 'asin' | 'isbn' | 'title' | 'core' | 'base';
 

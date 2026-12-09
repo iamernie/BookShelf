@@ -5,9 +5,9 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db, books, userBooks, statuses } from '$lib/server/db';
+import { db, books, userBooks, statuses } from '#lib/server/db/index.ts';
 import { eq, sql, and } from 'drizzle-orm';
-import { currentYearInAppTz } from '$lib/server/utils/appTime';
+import { currentYearInAppTz } from '#lib/server/utils/appTime.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	// Admin-only access

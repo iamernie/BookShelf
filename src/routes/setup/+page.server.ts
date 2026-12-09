@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { checkSetupNeeded } from '$lib/server/services/setupService';
+import { checkSetupNeeded } from '#lib/server/services/setupService.ts';
 
 export const load: PageServerLoad = async () => {
 	const status = await checkSetupNeeded();

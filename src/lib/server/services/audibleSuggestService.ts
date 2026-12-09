@@ -16,7 +16,7 @@
  * shared or another user's books never hide a suggestion.
  */
 
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	audibleRefreshRuns,
 	audibleSeriesBooks,
@@ -27,7 +27,7 @@ import {
 	userBooks,
 	type AudibleRefreshRun,
 	type AudibleSeriesBook
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { and, asc, count, desc, eq, inArray, isNotNull, isNull, lt, ne, notInArray, or, sql } from 'drizzle-orm';
 import {
 	AudibleCatalogClient,
@@ -51,8 +51,8 @@ import { notifyBookAdded } from './notificationService';
 import { getSettingAs, AUDIBLE_SUGGEST_INTERVALS } from './settingsService';
 import { createLogger } from './loggerService';
 import { decodeHtmlEntities, extractYear } from './metadataProviders/types';
-import { duplicateNameKey } from '$lib/server/utils/nameNormalization';
-import type { AudibleSuggestion } from '$lib/types';
+import { duplicateNameKey } from '#lib/server/utils/nameNormalization.ts';
+import type { AudibleSuggestion } from '#lib/types/index.ts';
 
 const log = createLogger('audible-suggest');
 

@@ -15,7 +15,7 @@
 		Upload,
 		Wand2
 	} from 'lucide-svelte';
-	import GlobalSearch from '$lib/components/search/GlobalSearch.svelte';
+	import GlobalSearch from '#lib/components/search/GlobalSearch.svelte';
 
 	let { user }: { user: App.Locals['user'] } = $props();
 

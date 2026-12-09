@@ -1,13 +1,13 @@
-import { db, authors, bookAuthors, books, statuses, genres, bookSeries, series, authorTags, tags } from '$lib/server/db';
+import { db, authors, bookAuthors, books, statuses, genres, bookSeries, series, authorTags, tags } from '#lib/server/db/index.ts';
 import { eq, like, sql, desc, asc, and, inArray, or, getTableColumns, type SQL } from 'drizzle-orm';
-import type { Author, NewAuthor } from '$lib/server/db/schema';
+import type { Author, NewAuthor } from '#lib/server/db/schema.ts';
 import { getBooksCardData } from './bookService';
 import { viewerBooks as vub } from './personalState';
 import { reachableBookCond, reachableEntityCond, canReachEntity, type Viewer } from './libraryShareService';
 import { repointAndConcatEntityNotes } from './entityNotesService';
-import type { BookCardData } from '$lib/types';
-import { dateInAppTz } from '$lib/server/utils/appTime';
-import { duplicateNameKey } from '$lib/server/utils/nameNormalization';
+import type { BookCardData } from '#lib/types/index.ts';
+import { dateInAppTz } from '#lib/server/utils/appTime.ts';
+import { duplicateNameKey } from '#lib/server/utils/nameNormalization.ts';
 
 interface TagInfo {
 	id: number;

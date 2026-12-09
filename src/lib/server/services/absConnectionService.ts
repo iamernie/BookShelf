@@ -18,8 +18,8 @@
  */
 
 import { and, asc, desc, eq, ne, sql } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { absMemberItemState, absSyncMemberRuns, absSyncRuns, absUserConnections, users, type AbsUserConnection } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { absMemberItemState, absSyncMemberRuns, absSyncRuns, absUserConnections, users, type AbsUserConnection } from '#lib/server/db/schema.ts';
 import { AbsHttpError, absUserGet, describeError, getAbsConfig, getAbsProgressWithKey, type AbsConfig, type AbsMediaProgress, type AbsProgress } from './absService';
 import { getSetting, getSettingAs, ABS_SYNC_INTERVALS } from './settingsService';
 import { openSecret, sealSecret, secretBoxRefusal, secretFingerprint, SecretBoxUnavailable } from './secretBox';

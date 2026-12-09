@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { getStatuses, getGenres, getFormats, getNarrators, getTags, getAllAuthors, getAllSeries } from '$lib/server/services/bookService';
-import { getSettingAs } from '$lib/server/services/settingsService';
+import { getStatuses, getGenres, getFormats, getNarrators, getTags, getAllAuthors, getAllSeries } from '#lib/server/services/bookService.ts';
+import { getSettingAs } from '#lib/server/services/settingsService.ts';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	const user = locals.user;
@@ -33,10 +33,6 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	]);
 
 	return {
-		user: {
-			id: user.id,
-			role: user.role
-		},
 		isPublic,
 		canAddPublic,
 		publicLibraryEnabled,

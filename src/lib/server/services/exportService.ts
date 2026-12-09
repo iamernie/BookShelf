@@ -2,7 +2,7 @@
  * Export Service
  * Handles exporting library data to CSV and JSON formats
  */
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	books,
 	authors,
@@ -16,7 +16,7 @@ import {
 	bookSeries,
 	bookTags,
 	userBooks
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { eq, getTableColumns } from 'drizzle-orm';
 
 // Authors, series and narrators without the deprecated shared comments (per-user notes since 2.31.0)
@@ -24,8 +24,8 @@ const { comments: _authorComments, ...authorColumns } = getTableColumns(authors)
 const { comments: _seriesComments, ...seriesColumns } = getTableColumns(series);
 const { comments: _narratorComments, ...narratorColumns } = getTableColumns(narrators);
 import { overlayPersonal } from './personalState';
-import { toLocalDate } from '$lib/utils/date';
-import { todayInAppTz } from '$lib/server/utils/appTime';
+import { toLocalDate } from '#lib/utils/date.ts';
+import { todayInAppTz } from '#lib/server/utils/appTime.ts';
 
 export interface ExportOptions {
 	format: 'csv' | 'json';

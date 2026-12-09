@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { findDuplicateAuthors } from '$lib/server/services/authorService';
+import { findDuplicateAuthors } from '#lib/server/services/authorService.ts';
 
 /**
  * GET /api/authors/duplicates

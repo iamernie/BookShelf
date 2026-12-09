@@ -40,9 +40,9 @@
 		Merge,
 		Github
 	} from 'lucide-svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import { APP_CONFIG } from '$lib/config/app';
-	import { sidebarCollapsed } from '$lib/stores/sidebar';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import { APP_CONFIG } from '#lib/config/app.ts';
+	import { sidebarCollapsed } from '#lib/stores/sidebar.ts';
 
 	interface MagicShelf {
 		id: number;

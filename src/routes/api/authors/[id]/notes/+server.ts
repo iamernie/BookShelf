@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { canReachEntity } from '$lib/server/services/libraryShareService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
-import { putEntityNotes } from '$lib/server/services/entityNotesService';
+import { canReachEntity } from '#lib/server/services/libraryShareService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
+import { putEntityNotes } from '#lib/server/services/entityNotesService.ts';
 
 // PUT /api/authors/[id]/notes - Save the caller's own notes on an author ({ notes: string | null }; empty deletes)
 export const PUT: RequestHandler = async ({ params, request, locals }) => {

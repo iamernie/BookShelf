@@ -1,11 +1,11 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { addToQueue } from '$lib/server/services/bookdropService';
+import { addToQueue } from '#lib/server/services/bookdropService.ts';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
 import { randomBytes } from 'crypto';
-import { createLogger } from '$lib/server/services/loggerService';
-import { hasPermission, Permission } from '$lib/server/services/permissionService';
+import { createLogger } from '#lib/server/services/loggerService.ts';
+import { hasPermission, Permission } from '#lib/server/services/permissionService.ts';
 
 const log = createLogger('bookdrop-upload');
 

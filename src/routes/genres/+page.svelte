@@ -3,9 +3,9 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { Search, Plus, Folder } from 'lucide-svelte';
-	import GenreCard from '$lib/components/genre/GenreCard.svelte';
-	import GenreModal from '$lib/components/genre/GenreModal.svelte';
-	import { toasts } from '$lib/stores/toast';
+	import GenreCard from '#lib/components/genre/GenreCard.svelte';
+	import GenreModal from '#lib/components/genre/GenreModal.svelte';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	let { data } = $props();
 

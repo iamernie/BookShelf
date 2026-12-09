@@ -1,15 +1,15 @@
-import type { Handle, HandleServerError, ServerInit } from '@sveltejs/kit';
-import { redirect, error, isHttpError } from '@sveltejs/kit';
-import { dev } from '$app/environment';
-import { getSession, validateCredentials } from '$lib/server/services/authService';
-import { validateToken as validateApiToken } from '$lib/server/services/apiTokenService';
-import { createLogger, logRequest, logError } from '$lib/server/services/loggerService';
-import { checkSetupNeeded } from '$lib/server/services/setupService';
-import { migrationStatus } from '$lib/server/db';
-import { startAbsSyncScheduler } from '$lib/server/services/absSyncService';
-import { startAudibleSuggestScheduler } from '$lib/server/services/audibleSuggestService';
-import { bypassNeedsRepair } from '$lib/server/services/localLoginService';
-import { logSecretBoxStatusAtBoot } from '$lib/server/services/absConnectionService';
+import type { Handle, HandleServerError, ServerInit } from '@sveltejs/kit/hooks';
+import { redirect, error } from '@sveltejs/kit';
+import { dev } from '$app/env';
+import { getSession, validateCredentials } from '#lib/server/services/authService.ts';
+import { validateToken as validateApiToken } from '#lib/server/services/apiTokenService.ts';
+import { createLogger, logRequest, logError } from '#lib/server/services/loggerService.ts';
+import { checkSetupNeeded } from '#lib/server/services/setupService.ts';
+import { migrationStatus } from '#lib/server/db/index.ts';
+import { startAbsSyncScheduler } from '#lib/server/services/absSyncService.ts';
+import { startAudibleSuggestScheduler } from '#lib/server/services/audibleSuggestService.ts';
+import { bypassNeedsRepair } from '#lib/server/services/localLoginService.ts';
+import { logSecretBoxStatusAtBoot } from '#lib/server/services/absConnectionService.ts';
 
 const log = createLogger('hooks');
 
@@ -283,31 +283,30 @@ export const handle: Handle = async ({ event, resolve }) => {
 };
 
 // Global error handler
-export const handleError: HandleServerError = async ({ error: err, event, status, message }) => {
-	const httpError = isHttpError(err) ? err : null;
-	const effectiveStatus = httpError ? httpError.status : status;
-	const where = `${event.request.method} ${redactWidgetKey(event.url.pathname)}`;
+export const handleError: HandleServerError = async (input) => {
+	const { event } = input;
 
-	// Expected client errors (an error() the app threw on purpose, unknown routes, bad
-	// methods) are not server faults: keep them out of the error log
-	if (effectiveStatus >= 500) {
-		logError(httpError ? new Error(httpError.body.message) : err instanceof Error ? err : new Error(String(err)), where);
+	// An error() the app threw on purpose already carries the body it wants
+	// sent (message and, where set, code): pass it through untouched
+	if (input.kind === 'app') {
+		return input.error;
 	}
 
-	// Log additional details for debugging
+	if (input.kind === 'unknown') {
+		// Real faults (thrown by our code or code it calls): log with a stack
+		const err = input.error;
+		const where = `${event.request.method} ${redactWidgetKey(event.url.pathname)}`;
+		logError(err instanceof Error ? err : new Error(String(err)), where);
+		return { message: 'Internal Server Error' };
+	}
+
+	// Framework errors (404s, 405s...) and validation errors are expected
+	// client traffic, not server faults: keep them out of the error log and
+	// let kit's defaults (status + safe message) stand
 	log.debug('Error details', {
-		status: effectiveStatus,
-		message: httpError ? httpError.body.message : message,
+		kind: input.kind,
 		url: redactUrlForLog(event.url),
 		method: event.request.method,
 		userAgent: event.request.headers.get('user-agent')
 	});
-
-	// An error() the app threw on purpose already carries the body it wants sent
-	// (message and, where set, code): pass it through untouched
-	if (httpError) return httpError.body;
-
-	return {
-		message: status === 500 ? 'Internal Server Error' : message
-	};
 };

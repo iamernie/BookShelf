@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
-import { listTokens } from '$lib/server/services/apiTokenService';
+import { listTokens } from '#lib/server/services/apiTokenService.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) {

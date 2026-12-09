@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { Search, BookOpen, User, Library, Mic, X, Loader2 } from 'lucide-svelte';
-	import { pushLayer } from '$lib/utils/layers';
+	import { pushLayer } from '#lib/utils/layers.ts';
 
 	interface AutocompleteResult {
 		books: { id: number; title: string; coverImageUrl: string | null; author: string | null; series: string | null; type: 'book'; url: string }[];

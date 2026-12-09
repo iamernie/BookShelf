@@ -3,8 +3,8 @@
  * AI-powered and rule-based book recommendations
  */
 
-import { db } from '$lib/server/db';
-import { books, authors, series, genres, bookAuthors, bookSeries, settings } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { books, authors, series, genres, bookAuthors, bookSeries, settings } from '#lib/server/db/schema.ts';
 import { eq, ne, desc, sql, and, isNull, isNotNull, notInArray, inArray, gt, type SQL } from 'drizzle-orm';
 import { createLogger } from './loggerService';
 import { getStatusByKey } from './statusService';

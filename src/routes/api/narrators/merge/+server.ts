@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { mergeNarrators } from '$lib/server/services/narratorService';
+import { mergeNarrators } from '#lib/server/services/narratorService.ts';
 
 /**
  * POST /api/narrators/merge

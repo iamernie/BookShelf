@@ -8,8 +8,8 @@
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getBookMediaSources, addBookMediaSource, setBookMediaSources } from '$lib/server/services/mediaSourceService';
-import { canEditBookCatalog, getBookAuthority } from '$lib/server/services/libraryShareService';
+import { getBookMediaSources, addBookMediaSource, setBookMediaSources } from '#lib/server/services/mediaSourceService.ts';
+import { canEditBookCatalog, getBookAuthority } from '#lib/server/services/libraryShareService.ts';
 
 /** Media sources are shared per book: writing them needs the book's catalog authority */
 async function requireCatalogAuthority(user: { id: number; role: string | null }, bookId: number) {

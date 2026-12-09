@@ -7,7 +7,7 @@ import {
 	activateInviteCode,
 	deleteInviteCode,
 	updateInviteCode
-} from '$lib/server/services/inviteCodeService';
+} from '#lib/server/services/inviteCodeService.ts';
 
 // GET - List all invite codes
 export const GET: RequestHandler = async ({ locals }) => {

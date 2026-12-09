@@ -2,7 +2,7 @@
 	import { X } from 'lucide-svelte';
 	import { fade, scale } from 'svelte/transition';
 	import type { Snippet } from 'svelte';
-	import { pushLayer } from '$lib/utils/layers';
+	import { pushLayer } from '#lib/utils/layers.ts';
 
 	let {
 		open = false,

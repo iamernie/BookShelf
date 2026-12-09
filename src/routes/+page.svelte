@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto, invalidateAll } from '$app/navigation';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import {
 		BookOpen,
 		TrendingUp,
@@ -27,17 +27,17 @@
 		FileText,
 		Mic2
 	} from 'lucide-svelte';
-	import BookCard from '$lib/components/book/BookCard.svelte';
-	import LucideIcon from '$lib/components/ui/LucideIcon.svelte';
-	import DashboardSettingsModal from '$lib/components/dashboard/DashboardSettingsModal.svelte';
-	import SmartCollectionSection from '$lib/components/dashboard/SmartCollectionSection.svelte';
-	import type { BookCardData } from '$lib/types';
-	import type { DashboardConfig, DashboardSection, DashboardSectionId } from '$lib/server/services/userPreferencesService';
-	import type { UpNextInSeries } from '$lib/server/services/dashboardService';
-	import type { SeriesCardData } from '$lib/server/services/seriesService';
-	import SeriesCard from '$lib/components/series/SeriesCard.svelte';
-	import { isPrerelease, formatReleaseDate } from '$lib/utils/date';
-	import { toasts } from '$lib/stores/toast';
+	import BookCard from '#lib/components/book/BookCard.svelte';
+	import LucideIcon from '#lib/components/ui/LucideIcon.svelte';
+	import DashboardSettingsModal from '#lib/components/dashboard/DashboardSettingsModal.svelte';
+	import SmartCollectionSection from '#lib/components/dashboard/SmartCollectionSection.svelte';
+	import type { BookCardData } from '#lib/types/index.ts';
+	import type { DashboardConfig, DashboardSection, DashboardSectionId } from '#lib/server/services/userPreferencesService.ts';
+	import type { UpNextInSeries } from '#lib/server/services/dashboardService.ts';
+	import type { SeriesCardData } from '#lib/server/services/seriesService.ts';
+	import SeriesCard from '#lib/components/series/SeriesCard.svelte';
+	import { isPrerelease, formatReleaseDate } from '#lib/utils/date.ts';
+	import { toasts } from '#lib/stores/toast.ts';
 
 	let { data } = $props();
 
