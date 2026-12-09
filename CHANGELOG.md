@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.39.1] - 2026-12-09
+
+### Fixed
+- The 2.39.0 Docker image failed to build: the lockfile was missing ts-toolbelt, a dependency of the SvelteKit 3 toolchain that npm only records on a plain install. The lockfile is back in sync with package.json and the image builds.
+
 ## [2.39.0] - 2026-12-09
 
 ### Changed
